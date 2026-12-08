@@ -85,7 +85,7 @@ const points = [
                     <p class="text-lg sm:text-2xl" style="text-shadow: 0 2px 12px rgba(0,0,0,0.6);">Welcome to</p>
                     <h1 class="mt-1 font-extrabold leading-none text-[#E3B04B]" style="font-size: clamp(2.6rem, 9vw, 6rem); text-shadow: 0 4px 24px rgba(0,0,0,0.6);">Cinnamon Trust</h1>
                     <p class="mx-auto mt-5 max-w-xl text-base text-white/90 sm:text-lg" style="text-shadow: 0 2px 12px rgba(0,0,0,0.6);">
-                        The marketplace where Sri Lankan cinnamon brands meet buyers around the world.
+                        {{ $page.props.site?.hero_subtitle || 'The marketplace where Sri Lankan cinnamon brands meet buyers around the world.' }}
                     </p>
                     <button type="button" @click="scrollDown"
                         class="mt-8 rounded-full bg-[#E3B04B] px-10 py-4 text-lg font-bold text-[#14241B] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#f0c260]">
@@ -108,7 +108,7 @@ const points = [
             <div class="relative mx-auto max-w-6xl px-4">
                 <p class="text-sm font-semibold uppercase tracking-wider text-[#E3B04B]">About Cinnamon Trust</p>
                 <h2 class="mt-3 max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">
-                    Real Ceylon cinnamon, with facts you can check
+                    {{ $page.props.site?.welcome_heading || 'Real Ceylon cinnamon, with facts you can check' }}
                 </h2>
                 <p class="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
                     Cinnamon Trust helps Sri Lankan cinnamon brands sell their products online, and helps buyers
@@ -159,6 +159,22 @@ const points = [
                     <Link :href="route('login')" class="mt-4 inline-block rounded-full bg-[#E3B04B] px-8 py-2 font-semibold text-[#14241B] hover:bg-[#f0c260]">Log in</Link>
                     and we will take you to your pages.
                 </p>
+            </div>
+        </section>
+
+        <section v-if="$page.props.categoryTiles?.length" class="bg-[#FFF9EC] py-14">
+            <div class="mx-auto max-w-6xl px-4">
+                <p class="text-sm font-semibold uppercase tracking-wider text-[#B5832F]">What you can buy</p>
+                <h3 class="mt-2 text-2xl font-extrabold sm:text-3xl">Shop by category</h3>
+                <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                    <Link v-for="c in $page.props.categoryTiles" :key="c.slug" :href="route('market.index', { category: c.slug })"
+                        class="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#14503A] to-[#8A5427]">
+                            <img v-if="c.image_url" :src="c.image_url" :alt="c.name" class="h-full w-full object-cover transition group-hover:scale-105" />
+                        </div>
+                        <p class="px-4 py-3 font-bold">{{ c.name }}</p>
+                    </Link>
+                </div>
             </div>
         </section>
 

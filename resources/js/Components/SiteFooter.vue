@@ -1,7 +1,28 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
+const page = usePage();
 const year = new Date().getFullYear();
+
+const site = computed(() => ({
+    footer_about: 'A marketplace where Sri Lankan cinnamon brands meet buyers around the world.',
+    contact_email: 'cinnamontrust.lk@gmail.com',
+    phone_1: '077 272 8738',
+    phone_2: '070 772 8738',
+    address_1: '31/3, Jayasinha Mawatha,',
+    address_2: 'Beruwala, Sri Lanka',
+    facebook_url: '',
+    instagram_url: '',
+    ...(page.props.site ?? {}),
+}));
+
+const categories = computed(() => {
+    const list = page.props.siteCategories;
+    return Array.isArray(list) && list.length ? list : ['Cinnamon sticks', 'Cinnamon powder', 'Cinnamon tea', 'Cinnamon oil'];
+});
+
+const tel = (p) => 'tel:' + String(p).replace(/[^\d+]/g, '');
 </script>
 
 <template>
@@ -15,9 +36,12 @@ const year = new Date().getFullYear();
                         </span>
                         <span class="text-xl font-extrabold">Cinnamon Trust</span>
                     </div>
-                    <p class="mt-4 text-sm leading-relaxed text-white/70">
-                        A marketplace where Sri Lankan cinnamon brands meet buyers around the world.
-                    </p>
+                    <p class="mt-4 text-sm leading-relaxed text-white/70">{{ site.footer_about }}</p>
+
+                    <div v-if="site.facebook_url || site.instagram_url" class="mt-4 flex gap-4 text-sm font-semibold">
+                        <a v-if="site.facebook_url" :href="site.facebook_url" target="_blank" rel="noopener" class="text-[#E3B04B] hover:underline">Facebook</a>
+                        <a v-if="site.instagram_url" :href="site.instagram_url" target="_blank" rel="noopener" class="text-[#E3B04B] hover:underline">Instagram</a>
+                    </div>
                 </div>
 
                 <div>
@@ -32,21 +56,18 @@ const year = new Date().getFullYear();
                 <div>
                     <h4 class="text-sm font-bold uppercase tracking-wider text-[#E3B04B]">What you can buy</h4>
                     <ul class="mt-4 space-y-2 text-sm text-white/75">
-                        <li>Cinnamon sticks</li>
-                        <li>Cinnamon powder</li>
-                        <li>Cinnamon tea</li>
-                        <li>Oil, balm and perfume</li>
+                        <li v-for="c in categories" :key="c">{{ c }}</li>
                     </ul>
                 </div>
 
                 <div>
                     <h4 class="text-sm font-bold uppercase tracking-wider text-[#E3B04B]">Contact</h4>
                     <ul class="mt-4 space-y-2 text-sm text-white/75">
-                        <li><a href="mailto:cinnamontrust.lk@gmail.com" class="hover:text-[#E3B04B]">cinnamontrust.lk@gmail.com</a></li>
-                        <li>31/3, Jayasinha Mawatha,</li>
-                        <li>Beruwala, Sri Lanka</li>
-                        <li><a href="tel:+94772728738" class="hover:text-[#E3B04B]">077 272 8738</a></li>
-                        <li><a href="tel:+94707728738" class="hover:text-[#E3B04B]">070 772 8738</a></li>
+                        <li><a :href="'mailto:' + site.contact_email" class="hover:text-[#E3B04B]">{{ site.contact_email }}</a></li>
+                        <li v-if="site.address_1">{{ site.address_1 }}</li>
+                        <li v-if="site.address_2">{{ site.address_2 }}</li>
+                        <li v-if="site.phone_1"><a :href="tel(site.phone_1)" class="hover:text-[#E3B04B]">{{ site.phone_1 }}</a></li>
+                        <li v-if="site.phone_2"><a :href="tel(site.phone_2)" class="hover:text-[#E3B04B]">{{ site.phone_2 }}</a></li>
                     </ul>
                 </div>
             </div>

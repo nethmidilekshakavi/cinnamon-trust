@@ -64,7 +64,7 @@ class MarketController extends Controller
             'products' => $query->paginate(12)->withQueryString(),
             'filters' => $filters,
             'options' => [
-                'categories' => Category::orderBy('id')->get(['id', 'name', 'slug']),
+                'categories' => Category::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(['id', 'name', 'slug']),
                 'qualityLevels' => Product::QUALITY_LEVELS,
                 'grades' => Product::GRADES,
                 'districts' => Brand::DISTRICTS,

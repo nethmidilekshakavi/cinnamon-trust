@@ -28,7 +28,7 @@ const benefits = [
                 <div class="relative flex h-full flex-col p-7 sm:p-9 lg:sticky lg:top-6">
                     <p class="text-sm font-semibold uppercase tracking-wider text-[#E3B04B]">Sell on Cinnamon Trust</p>
                     <h1 class="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">Open your brand and sell your cinnamon to the world</h1>
-                    <p class="mt-3 text-white/80">Six short steps. You can add your products right after.</p>
+                    <p class="mt-3 text-white/80">Open to Sri Lankan Ceylon cinnamon brands. Six short steps, then add your products.</p>
 
                     <ul class="mt-8 space-y-5">
                         <li v-for="[n, title, text] in benefits" :key="n" class="flex gap-4">

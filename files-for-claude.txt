@@ -1,603 +1,256 @@
-﻿
-===== app\Http\Middleware\EnsureUserHasBrand.php =====
+<script setup>
+import CategoryArt from '@/Components/Market/CategoryArt.vue';
+import MarketLayout from '@/Layouts/MarketLayout.vue';
+import ProductCard from '@/Components/Market/ProductCard.vue';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { computed, reactive, ref } from 'vue';
 
-<?php
-
-namespace App\Http\Middleware;
-
-use Closure;
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
-
-class EnsureUserHasBrand
-{
-    public function handle(Request $request, Closure $next): Response
-    {
-        if (! $request->user()?->brand) {
-            return redirect()->route('seller.create');
-        }
-
-        return $next($request);
-    }
-}
-
-===== app\Http\Middleware\HandleInertiaRequests.php =====
-
-<?php
-
-namespace App\Http\Middleware;
-
-use Illuminate\Http\Request;
-use Inertia\Middleware;
-use App\Services\StudyRecorder;
-
-class HandleInertiaRequests extends Middleware
-{
-    /**
-     * The root template that is loaded on the first page visit.
-     *
-     * @var string
-     */
-    protected $rootView = 'app';
-
-    /**
-     * Determine the current asset version.
-     */
-    public function version(Request $request): ?string
-    {
-        return parent::version($request);
-    }
-
-    /**
-     * Define the props that are shared by default.
-     *
-     * @return array<string, mixed>
-     */
-        public function share(Request $request): array
-        {
-            return [
-                ...parent::share($request),
-                'isSeller' => (bool) ($request->user() && ($request->user()->account_type === 'seller' || $request->user()->brand()->exists())),
-            'loginAs' => $request->session()->get('login_as'),
-            'lkrRate' => (float) config('services.payhere.lkr_rate', 300),
-            'auth' => [
-                    'user' => $request->user(),
-                ],
-                'study' => fn () => app(StudyRecorder::class)->banner($request->user()),
-            ];
-        }
-}
-
-
-===== app\Models\User.php =====
-
-<?php
-
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Relations\HasOne;
-
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Casts\Attribute;
-
-class User extends Authenticatable
-{
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
-
-    public const ROLE_GROWER = 'grower';
-    public const ROLE_COLLECTOR = 'collector';
-    public const ROLE_BUYER = 'buyer';
-
-    /**
-     * The attributes that are mass assignable.
-     * Note: 'role' is deliberately not listed, so users cannot set it themselves.
-     *
-     * @var list<string>
-     */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'phone',
-    ];
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-        /** Sent to the frontend with the user, so the layout can show the photo. */
-        protected $appends = ['photo_url'];
-
-        protected function photoUrl(): Attribute
-        {
-            // A relative URL, so it works on 127.0.0.1 and on localhost alike.
-            return Attribute::get(fn () => $this->photo_path ? '/storage/'.$this->photo_path : null);
-        }
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
-
-    public function hasRole(string ...$roles): bool
-    {
-        return in_array($this->role, $roles, true);
-    }
-
-    public function batches(): HasMany
-    {
-        return $this->hasMany(Batch::class, 'grower_id');
-    }
-
-    public function brand(): HasOne
-    {
-        return $this->hasOne(Brand::class);
-    }
-}
-
-
-===== app\Models\Product.php =====
-
-<?php
-
-namespace App\Models;
-
-use App\Models\Concerns\HasUniqueSlug;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
-class Product extends Model
-{
-    use HasUniqueSlug;
-
-    public const QUALITY_LEVELS = ['high', 'medium', 'low'];
-    public const GRADES = ['Alba', 'C5', 'C4', 'H1'];
-    public const GROWING_METHODS = ['organic', 'compost', 'inorganic'];
-    public const UNITS = ['g', 'ml'];
-
-    protected $appends = ['image_url'];
-
-    protected $fillable = [
-        'brand_id', 'category_id', 'name', 'slug', 'description',
-        'quality_level', 'grade', 'ingredients', 'net_quantity', 'unit',
-        'production_date', 'expiry_date', 'batch_code', 'is_organic',
-        'growing_method', 'price', 'stock', 'image_path', 'is_published',
-    ];
-
-    protected function casts(): array
-    {
-        return [
-            'production_date' => 'date:Y-m-d',
-            'expiry_date' => 'date:Y-m-d',
-            'price' => 'decimal:2',
-            'is_organic' => 'boolean',
-            'is_published' => 'boolean',
-        ];
-    }
-
-    protected function imageUrl(): Attribute
-    {
-        return Attribute::get(
-            fn () => $this->image_path ? '/storage/'.$this->image_path : null
-        );
-    }
-
-    public function brand(): BelongsTo
-    {
-        return $this->belongsTo(Brand::class);
-    }
-
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(Category::class);
-    }
-
-    public function scopePublished(Builder $query): Builder
-    {
-        return $query->where('is_published', true);
-    }
-
-    public function isExpired(): bool
-    {
-        return $this->expiry_date !== null && $this->expiry_date->isPast();
-    }
-}
-
-===== app\Models\Brand.php =====
-
-<?php
-
-namespace App\Models;
-
-use App\Models\Concerns\HasUniqueSlug;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-
-class Brand extends Model
-{
-    use HasUniqueSlug;
-
-    public const DISTRICTS = [
-        'Ampara', 'Anuradhapura', 'Badulla', 'Batticaloa', 'Colombo',
-        'Galle', 'Gampaha', 'Hambantota', 'Jaffna', 'Kalutara',
-        'Kandy', 'Kegalle', 'Kilinochchi', 'Kurunegala', 'Mannar',
-        'Matale', 'Matara', 'Monaragala', 'Mullaitivu', 'Nuwara Eliya',
-        'Polonnaruwa', 'Puttalam', 'Ratnapura', 'Trincomalee', 'Vavuniya',
-    ];
-
-    protected $casts = [
-        'target_markets' => 'array',
-        'shipping_methods' => 'array',
-        'certifications' => 'array',
-        'certificate_files' => 'array',
-        'gallery' => 'array',
-        'accepts_bulk' => 'boolean',
-    ];
-
-    protected $fillable = [
-        'user_id', 'name', 'slug', 'description', 'country', 'district',
-        'address', 'contact_phone', 'website', 'logo_path',
-    ];
-
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function products(): HasMany
-    {
-        return $this->hasMany(Product::class);
-    }
-}
-
-===== routes\web.php =====
-
-<?php
-
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\SellerOrderController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\MarketController;
-use App\Http\Controllers\ProductController;
-use App\Http\Middleware\EnsureUserHasBrand;
-use App\Http\Controllers\BrandController;
-use App\Http\Controllers\BatchController;
-use App\Http\Controllers\CollectorController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\SmsController;
-use App\Http\Controllers\VerifyController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-use App\Http\Controllers\StudyController;
-use App\Http\Controllers\ProfilePhotoController;
-
-Route::get('/', function (\Illuminate\Http\Request $request) {
-    if ($request->user()) {
-        return redirect()->route('dashboard');
-    }
-
-    return app(\App\Http\Controllers\HomeController::class)->index($request);
-})->name('home');
-
-// Public batch verification (QR codes point here). No login needed.
-Route::get('/verify', [VerifyController::class, 'index'])->name('verify.index');
-Route::post('/verify', [VerifyController::class, 'lookup'])->name('verify.lookup');
-Route::get('/verify/{code}', [VerifyController::class, 'show'])->name('verify.show');
-
-// After login, each role goes to its own home page.
-Route::get('/dashboard', function (Request $request) {
-    return match ($request->user()->role) {
-        'collector' => redirect()->route('collector.home'),
-        'buyer' => ((auth()->user()->brand || auth()->user()->account_type === 'seller') ? redirect()->route('seller.dashboard') : redirect()->route('market.index')),
-        default => redirect()->route('batches.index'),
-    };
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
-    // SMS simulator: growers and collectors (role is checked in the controller).
-    Route::get('/sms', [SmsController::class, 'index'])->name('sms.index');
-    Route::post('/sms', [SmsController::class, 'store'])->name('sms.store');
-    Route::get('/sms/guide', [SmsController::class, 'guide'])->name('sms.guide');
-
-        Route::post('/profile/photo', [ProfilePhotoController::class, 'update'])->name('profile.photo.update');
-        Route::delete('/profile/photo', [ProfilePhotoController::class, 'destroy'])->name('profile.photo.destroy');
+const props = defineProps({
+    products: { type: Object, required: true },
+    filters: { type: Object, required: true },
+    options: { type: Object, required: true },
 });
 
-// Grower area.
-Route::middleware(['auth', 'role:grower'])->group(function () {
-    Route::get('/batches', [BatchController::class, 'index'])->name('batches.index');
-    Route::get('/batches/create', [BatchController::class, 'create'])->name('batches.create');
-    Route::post('/batches', [BatchController::class, 'store'])->name('batches.store');
-    Route::post('/batches/{batch}/handover', [BatchController::class, 'handover'])->name('batches.handover');
-});
+const form = reactive({ ...props.filters });
+const showFilters = ref(false);
 
-// Collector area.
-Route::middleware(['auth', 'role:collector'])->group(function () {
-    Route::get('/collector', [CollectorController::class, 'index'])->name('collector.home');
-    Route::post('/collector/handovers/{batch}/confirm', [CollectorController::class, 'confirm'])->name('collector.confirm');
-});
-
-// Buyer home is the verification page.
-Route::middleware(['auth', 'role:buyer'])
-    ->get('/buyer', [VerifyController::class, 'index'])
-    ->name('buyer.home');
-
-
-// Usability study (RQ1)
-Route::get('/study', [StudyController::class, 'index'])->name('study.index');
-Route::post('/study/trials', [StudyController::class, 'store'])->name('study.store');
-Route::get('/study/trials/{trial}', [StudyController::class, 'show'])->name('study.show');
-Route::post('/study/trials/{trial}/start', [StudyController::class, 'start'])->name('study.start');
-Route::post('/study/trials/{trial}/giveup', [StudyController::class, 'giveUp'])->name('study.giveup');
-Route::get('/study/sus', [StudyController::class, 'susForm'])->name('study.sus');
-Route::post('/study/sus', [StudyController::class, 'susStore'])->name('study.sus.store');
-Route::get('/study/results', [StudyController::class, 'results'])->name('study.results');
-Route::get('/study/export', [StudyController::class, 'export'])->name('study.export');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/sell', [BrandController::class, 'create'])->name('seller.create');
-    Route::post('/sell', [BrandController::class, 'store'])->name('seller.store');
-    Route::get('/seller/dashboard', [BrandController::class, 'dashboard'])->name('seller.dashboard');
-});
-Route::middleware(['auth', EnsureUserHasBrand::class])->prefix('seller')->name('seller.')->group(function () {
-    Route::resource('products', ProductController::class)->except(['show']);
-});
-// Public marketplace (no login needed)
-Route::get('/market', [MarketController::class, 'index'])->name('market.index');
-Route::get('/market/{product:slug}', [MarketController::class, 'show'])->name('market.show');
-Route::get('/brands/{brand:slug}', [MarketController::class, 'brand'])->name('market.brand');
-// Buying (login needed)
-Route::middleware('auth')->group(function () {
-    Route::get('/checkout/{product:slug}', [CheckoutController::class, 'create'])->name('checkout.create');
-    Route::post('/checkout/{product:slug}', [CheckoutController::class, 'store'])->name('checkout.store');
-    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
-    Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-    Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
-    Route::post('/orders/{order}/received', [OrderController::class, 'received'])->name('orders.received');
-    Route::post('/orders/{order}/review', [\App\Http\Controllers\ReviewController::class, 'store'])->name('orders.review');
-});
-
-// Selling: orders for my brand
-Route::middleware(['auth', EnsureUserHasBrand::class])->prefix('seller')->name('seller.')->group(function () {
-    Route::get('/orders', [SellerOrderController::class, 'index'])->name('orders.index');
-    Route::get('/brand', [\App\Http\Controllers\SellerBrandController::class, 'edit'])->name('brand.edit');
-    Route::put('/brand', [\App\Http\Controllers\SellerBrandController::class, 'update'])->name('brand.update');
-    Route::post('/logo', [\App\Http\Controllers\BrandLogoController::class, 'store'])->name('logo.store');
-    Route::delete('/logo', [\App\Http\Controllers\BrandLogoController::class, 'destroy'])->name('logo.destroy');
-    Route::get('/stats', function () {
-        $brandId = auth()->user()->brand->id;
-        $orders = fn () => \App\Models\Order::where('brand_id', $brandId);
-        $reviews = fn () => \App\Models\Review::where('brand_id', $brandId);
-
-        return response()->json([
-            'orders' => [
-                'total' => $orders()->count(),
-                'to_ship' => $orders()->where('status', 'placed')->count(),
-                'shipped' => $orders()->where('status', 'shipped')->count(),
-                'delivered' => $orders()->where('status', 'delivered')->count(),
-            ],
-            'revenue' => (float) $orders()->where('status', 'delivered')->sum('total'),
-            'rating' => [
-                'average' => round((float) $reviews()->avg('rating'), 1),
-                'count' => $reviews()->count(),
-            ],
-            'low_stock' => \App\Models\Product::where('brand_id', $brandId)->where('stock', '<=', 5)
-                ->orderBy('stock')->take(5)->get(['id', 'name', 'stock']),
-            'recent' => $orders()->latest('id')->take(5)
-                ->get(['id', 'order_number', 'product_name', 'quantity', 'total', 'status', 'placed_at']),
-        ]);
-    })->name('stats');
-    Route::post('/orders/{order}/ship', [SellerOrderController::class, 'ship'])->name('orders.ship');
-});
-Route::middleware('auth')->get('/me/role', function () {
-    $brand = auth()->user()->brand;
-
-    return response()->json(['brand' => $brand ? ['name' => $brand->name, 'slug' => $brand->slug] : null]);
-})->name('me.role');
-
-Route::middleware('guest')->get('/start/{path}', function (string $path) {
-    session(['intent' => $path]);
-
-    return redirect()->route('register');
-})->where('path', 'buyer|seller')->name('start');
-
-Route::middleware('auth')->post('/sell/brand', [\App\Http\Controllers\SellerBrandController::class, 'store'])->name('seller.brand.store');
-
-require __DIR__.'/auth.php';
-
-
-Route::post('/payhere/notify', [\App\Http\Controllers\PayHereController::class, 'notify'])->name('payhere.notify');
-Route::middleware('auth')->group(function () {
-    Route::get('/payhere/pay/{order}', [\App\Http\Controllers\PayHereController::class, 'pay'])->name('payhere.pay');
-    Route::get('/payhere/return/{order}', [\App\Http\Controllers\PayHereController::class, 'returned'])->name('payhere.return');
-    Route::get('/payhere/cancel/{order}', [\App\Http\Controllers\PayHereController::class, 'cancelled'])->name('payhere.cancel');
-});
-
-Route::get('/about', fn () => \Inertia\Inertia::render('About'))->name('about');
-
-===== app\Http\Controllers\BrandController.php =====
-
-<?php
-
-namespace App\Http\Controllers;
-
-use App\Models\Brand;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-use Inertia\Inertia;
-use Inertia\Response;
-
-class BrandController extends Controller
-{
-    public function create(Request $request): Response|RedirectResponse
-    {
-        if ($request->user()->brand) {
-            return redirect()->route('seller.dashboard');
-        }
-
-        return Inertia::render('Seller/CreateBrand', [
-            'districts' => Brand::DISTRICTS,
-            'options' => \App\Support\BrandOptions::all(),
-        ]);
+const apply = () => {
+    const params = {};
+    for (const [key, value] of Object.entries(form)) {
+        if (value === '' || value === false || value === null) continue;
+        if (key === 'sort' && value === 'newest') continue;
+        params[key] = value === true ? 1 : value;
     }
+    router.get(route('market.index'), params, {
+        preserveState: true,
+        preserveScroll: true,
+        replace: true,
+    });
+};
 
-    public function store(Request $request): RedirectResponse
-    {
-        $user = $request->user();
+const reset = () => {
+    Object.assign(form, {
+        q: '', category: '', quality: '', grade: '', district: '',
+        organic: false, min_price: '', max_price: '', sort: 'newest',
+    });
+    apply();
+};
 
-        if ($user->brand) {
-            return redirect()->route('seller.dashboard');
-        }
+const pickCategory = (slug) => {
+    form.category = form.category === slug ? '' : slug;
+    apply();
+};
 
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:100', 'unique:brands,name'],
-            'description' => ['nullable', 'string', 'max:1000'],
-            'district' => ['required', Rule::in(Brand::DISTRICTS)],
-            'address' => ['nullable', 'string', 'max:255'],
-            'contact_phone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+\-\s()]{7,20}$/'],
-            'website' => ['nullable', 'url', 'max:255'],
-        ]);
+const activeCategory = computed(() => props.options.categories.find((c) => c.slug === form.category) ?? null);
 
-        $user->brand()->create($data);
+const hasFilters = computed(
+    () => !!(form.q || form.category || form.quality || form.grade || form.district || form.organic || form.min_price || form.max_price),
+);
 
-        return redirect()->route('seller.dashboard');
-    }
+// your own wide photo goes in public/images/market/hero.jpg, otherwise the sticks photo is used
+const heroStyle = {
+    backgroundImage: "url('/images/market/hero.jpg'), url('/images/categories/cinnamon-sticks.jpg')",
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+};
 
-    public function dashboard(Request $request): Response|RedirectResponse
-    {
-        $brand = $request->user()->brand;
+const tones = {
+    stick: 'from-[#D79A5B] to-[#8A5427]',
+    powder: 'from-[#E0AE74] to-[#A86A32]',
+    tea: 'from-[#A9C486] to-[#4F7A4B]',
+    oil: 'from-[#EBC066] to-[#B5832F]',
+    balm: 'from-[#CDB892] to-[#8C7550]',
+    perfume: 'from-[#C29AB5] to-[#6F4A68]',
+};
+const toneFor = (slug) => tones[Object.keys(tones).find((k) => String(slug).includes(k)) ?? 'stick'];
 
-        if (! $brand) {
-            return redirect()->route('seller.create');
-        }
+const field = 'mt-1 block w-full rounded-lg border border-[#E8DFC9] bg-white px-3 py-2 text-sm focus:border-[#14503A] focus:outline-none';
+</script>
 
-        $brand->loadCount('products');
+<template>
+    <Head title="Marketplace" />
 
-        return Inertia::render('Seller/Dashboard', ['brand' => $brand]);
-    }
-}
+    <MarketLayout>
+        <!-- Hero -->
+        <section class="relative overflow-hidden bg-[#0B3B2C] text-white" :style="heroStyle">
+            <div class="absolute inset-0 bg-[#0B3B2C]/80 md:hidden"></div>
+            <div class="absolute inset-0 hidden bg-gradient-to-r from-[#0B3B2C]/95 via-[#0B3B2C]/75 to-[#0B3B2C]/25 md:block"></div>
 
-===== database\factories\UserFactory.php =====
+            <div class="relative mx-auto max-w-6xl px-4 py-14 sm:py-20 lg:py-28">
+                <p class="text-sm font-semibold uppercase tracking-wider text-[#E3B04B]">Ceylon cinnamon marketplace</p>
+                <h1 class="mt-3 max-w-2xl text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                    Find real Ceylon cinnamon, from the brands that make it
+                </h1>
+                <p class="mt-4 max-w-xl text-base text-white/85 sm:text-lg">
+                    Sticks, powder, tea, oil, balm and perfume from Sri Lankan cinnamon brands. Every product shows its quality facts.
+                </p>
 
-<?php
+                <form @submit.prevent="apply" class="mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row">
+                    <input v-model="form.q" type="search" placeholder="Search a product, ingredient or brand"
+                        class="w-full flex-1 rounded-full border-0 bg-white px-6 py-4 text-base text-[#14241B] shadow-lg placeholder:text-[#14241B]/50 focus:ring-2 focus:ring-[#E3B04B]" />
+                    <button type="submit"
+                        class="rounded-full bg-[#E3B04B] px-8 py-4 font-bold text-[#14241B] shadow-lg transition hover:bg-[#f0c260]">
+                        Search
+                    </button>
+                </form>
 
-namespace Database\Factories;
+                <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">
+                    <span>&#10003; Quality facts on every product</span>
+                    <span>&#10003; Direct from Sri Lankan brands</span>
+                    <span>&#10003; Ratings from verified buyers</span>
+                </div>
+            </div>
+        </section>
 
-use App\Models\User;
-use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
+        <!-- Category photo cards -->
+        <section class="mx-auto max-w-6xl px-4 pt-12">
+            <div class="flex items-end justify-between gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wider text-[#B5832F]">Categories</p>
+                    <h2 class="mt-1 text-2xl font-extrabold sm:text-3xl">Shop by category</h2>
+                </div>
+                <button v-if="form.category" type="button" @click="pickCategory(form.category)"
+                    class="text-sm font-semibold text-[#14503A] underline">Show all categories</button>
+            </div>
 
-/**
- * @extends Factory<User>
- */
-class UserFactory extends Factory
-{
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+            <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
+                <button v-for="c in options.categories" :key="c.id" type="button" @click="pickCategory(c.slug)"
+                    class="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br text-left shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                    :class="[toneFor(c.slug), form.category === c.slug ? 'ring-4 ring-[#E3B04B]' : '']">
+                    <CategoryArt :kind="c.slug" class="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 text-white/90" />
+                    <img :src="'/images/categories/' + c.slug + '.jpg'" :alt="c.name" loading="lazy"
+                        class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                        @error="$event.target.remove()" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+                    <span v-if="form.category === c.slug"
+                        class="absolute right-2 top-2 rounded-full bg-[#E3B04B] px-2.5 py-0.5 text-[11px] font-bold text-[#14241B]">Selected</span>
+                    <span class="absolute inset-x-0 bottom-0 p-3 text-base font-bold text-white sm:text-lg">{{ c.name }}</span>
+                </button>
+            </div>
+        </section>
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
-    public function definition(): array
-    {
-        return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
-        ];
-    }
+        <div id="results" class="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[16rem_1fr]">
+            <!-- Filters -->
+            <div class="h-fit lg:sticky lg:top-6">
+                <button type="button" @click="showFilters = !showFilters"
+                    class="mb-3 flex w-full items-center justify-between rounded-2xl bg-white px-5 py-3 text-sm font-semibold shadow-sm ring-1 ring-black/5 lg:hidden">
+                    <span>Filters</span>
+                    <span>{{ showFilters ? 'Hide' : 'Show' }}</span>
+                </button>
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
-    }
-}
+                <form @submit.prevent="apply" class="space-y-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5"
+                    :class="showFilters ? 'block' : 'hidden lg:block'">
+                    <h3 class="font-bold">Filters</h3>
 
+                    <div>
+                        <label class="text-sm font-semibold" for="category">Category</label>
+                        <select id="category" v-model="form.category" @change="apply" :class="field">
+                            <option value="">All categories</option>
+                            <option v-for="c in options.categories" :key="c.id" :value="c.slug">{{ c.name }}</option>
+                        </select>
+                    </div>
 
-===== app\Http\Controllers\HomeController.php =====
+                    <div>
+                        <label class="text-sm font-semibold" for="quality">Quality level</label>
+                        <select id="quality" v-model="form.quality" @change="apply" :class="[field, 'capitalize']">
+                            <option value="">Any</option>
+                            <option v-for="q in options.qualityLevels" :key="q" :value="q">{{ q }}</option>
+                        </select>
+                    </div>
 
-<?php
+                    <div>
+                        <label class="text-sm font-semibold" for="grade">Grade</label>
+                        <select id="grade" v-model="form.grade" @change="apply" :class="field">
+                            <option value="">Any</option>
+                            <option v-for="g in options.grades" :key="g" :value="g">{{ g }}</option>
+                        </select>
+                    </div>
 
-namespace App\Http\Controllers;
+                    <div>
+                        <label class="text-sm font-semibold" for="district">Seller location</label>
+                        <select id="district" v-model="form.district" @change="apply" :class="field">
+                            <option value="">Anywhere in Sri Lanka</option>
+                            <option v-for="d in options.districts" :key="d" :value="d">{{ d }}</option>
+                        </select>
+                    </div>
 
-use App\Models\Brand;
-use App\Models\Product;
-use Inertia\Inertia;
-use Inertia\Response;
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm font-semibold" for="min_price">Min $</label>
+                            <input id="min_price" v-model="form.min_price" type="number" min="0" step="0.01" :class="field" />
+                        </div>
+                        <div>
+                            <label class="text-sm font-semibold" for="max_price">Max $</label>
+                            <input id="max_price" v-model="form.max_price" type="number" min="0" step="0.01" :class="field" />
+                        </div>
+                    </div>
 
-class HomeController extends Controller
-{
-    public function index(): Response
-    {
-        // The intro uses the first three .mp4 files (alphabetical) in public/videos.
-        $videos = collect(glob(public_path('videos/*.mp4')) ?: [])
-            ->map(fn ($path) => '/videos/'.basename($path))
-            ->sort()
-            ->take(3)
-            ->values()
-            ->all();
+                    <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" v-model="form.organic" @change="apply" class="rounded border-gray-300" />
+                        Organic only
+                    </label>
 
-        $featured = Product::query()
-            ->published()
-            ->with(['brand:id,name,slug,logo_path,district,country', 'category:id,name,slug'])
-            ->orderByDesc('id')
-            ->limit(4)
-            ->get();
+                    <div class="flex gap-2">
+                        <button type="submit"
+                            class="flex-1 rounded-full bg-[#14503A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B3B2C]">
+                            Apply
+                        </button>
+                        <button type="button" @click="reset"
+                            class="rounded-full border border-[#E8DFC9] px-4 py-2 text-sm font-semibold hover:bg-[#FFF9EC]">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
 
-        return Inertia::render('Welcome', [
-            'videos' => $videos,
-            'featured' => $featured,
-            'stats' => [
-                'products' => Product::published()->count(),
-                'brands' => Brand::whereHas('products', fn ($q) => $q->published())->count(),
-            ],
-        ]);
-    }
-}
+            <!-- Results -->
+            <div>
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold">{{ activeCategory ? activeCategory.name : 'All products' }}</h2>
+                        <p class="text-sm text-[#14241B]/70">{{ products.total }} product<span v-if="products.total !== 1">s</span></p>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm">
+                        <label for="sort">Sort by</label>
+                        <select id="sort" v-model="form.sort" @change="apply"
+                            class="rounded-lg border border-[#E8DFC9] bg-white px-3 py-1.5 text-sm">
+                            <option value="newest">Newest</option>
+                            <option value="price_asc">Price: low to high</option>
+                            <option value="price_desc">Price: high to low</option>
+                        </select>
+                    </div>
+                </div>
 
-===== app\Http\Controllers\MarketController.php =====
+                <div v-if="products.data.length === 0" class="rounded-3xl bg-white p-10 text-center shadow-sm ring-1 ring-black/5">
+                    <p class="text-lg font-semibold">No products here yet</p>
+                    <p class="mt-1 text-[#14241B]/70">
+                        {{ hasFilters ? 'No products match these filters.' : 'Sellers are still adding their products. Please check again soon.' }}
+                    </p>
+                    <div class="mt-5 flex flex-wrap justify-center gap-3">
+                        <button v-if="hasFilters" type="button" @click="reset"
+                            class="rounded-full bg-[#14503A] px-6 py-2.5 font-semibold text-white hover:bg-[#0B3B2C]">Reset filters</button>
+                        <Link :href="route('seller.create')"
+                            class="rounded-full border-2 border-[#14503A] px-6 py-2.5 font-semibold text-[#14503A] hover:bg-[#14503A] hover:text-white">Sell on Cinnamon Trust</Link>
+                    </div>
+                </div>
 
+                <div v-else class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    <ProductCard v-for="p in products.data" :key="p.id" :product="p" />
+                </div>
+
+                <nav v-if="products.links && products.last_page > 1" class="mt-8 flex flex-wrap justify-center gap-1">
+                    <template v-for="(l, i) in products.links" :key="i">
+                        <Link v-if="l.url" :href="l.url" preserve-scroll
+                            class="rounded-lg px-3 py-1.5 text-sm"
+                            :class="l.active ? 'bg-[#14503A] text-white' : 'bg-white ring-1 ring-black/10 hover:bg-[#FFF9EC]'"
+                            v-html="l.label" />
+                        <span v-else class="rounded-lg px-3 py-1.5 text-sm text-gray-400" v-html="l.label" />
+                    </template>
+                </nav>
+            </div>
+        </div>
+    </MarketLayout>
+</template>
 <?php
 
 namespace App\Http\Controllers;
@@ -664,7 +317,7 @@ class MarketController extends Controller
             'products' => $query->paginate(12)->withQueryString(),
             'filters' => $filters,
             'options' => [
-                'categories' => Category::orderBy('id')->get(['id', 'name', 'slug']),
+                'categories' => Category::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(['id', 'name', 'slug']),
                 'qualityLevels' => Product::QUALITY_LEVELS,
                 'grades' => Product::GRADES,
                 'districts' => Brand::DISTRICTS,
@@ -705,6 +358,8 @@ class MarketController extends Controller
 
     public function brand(Brand $brand): Response
     {
+        abort_unless($brand->status === 'approved', 404);
+
         $products = $brand->products()
             ->published()
             ->with([self::BRAND_COLUMNS, 'category:id,name,slug'])
@@ -729,248 +384,5 @@ class MarketController extends Controller
         $value = $request->query($key);
 
         return is_numeric($value) ? (float) $value : '';
-    }
-}
-
-===== app\Http\Controllers\SellerBrandController.php =====
-
-<?php
-
-namespace App\Http\Controllers;
-
-use App\Models\Brand;
-use App\Support\BrandOptions;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
-use Inertia\Response;
-
-class SellerBrandController extends Controller
-{
-    private const MAX_GALLERY = 6;
-    private const MAX_CERTIFICATES = 4;
-
-    /** Register a brand. */
-    public function store(Request $request): RedirectResponse
-    {
-        if ($request->user()->brand) {
-            return redirect()->route('seller.dashboard');
-        }
-
-        $data = $this->validated($request, null);
-
-        $brand = new Brand();
-        $brand->user_id = $request->user()->id;
-        $this->fillBrand($brand, $data, $request);
-        $brand->save();
-
-        return redirect()->route('seller.dashboard');
-    }
-
-    /** The brand profile page. */
-    public function edit(Request $request): Response
-    {
-        $brand = $request->user()->brand;
-
-        return Inertia::render('Seller/EditBrand', [
-            'brand' => $brand->only([
-                'id', 'name', 'slug', 'description', 'district', 'address', 'contact_phone', 'website', 'logo_path',
-                'country', 'category', 'brand_type', 'tagline', 'year_established',
-                'business_type', 'business_reg_no', 'postal_code',
-                'business_email', 'whatsapp', 'facebook_url', 'instagram_url', 'linkedin_url',
-                'target_markets', 'shipping_methods', 'accepts_bulk', 'moq',
-                'certifications', 'certificate_files', 'quality_description',
-                'cover_path', 'gallery',
-            ]),
-            'options' => BrandOptions::all(),
-        ]);
-    }
-
-    public function update(Request $request): RedirectResponse
-    {
-        $brand = $request->user()->brand;
-        $data = $this->validated($request, $brand);
-
-        $this->fillBrand($brand, $data, $request);
-        $brand->save();
-
-        return back();
-    }
-
-    private function fillBrand(Brand $brand, array $data, Request $request): void
-    {
-        $bulk = (bool) ($data['accepts_bulk'] ?? false);
-
-        $brand->forceFill([
-            'name' => $data['name'],
-            'description' => $data['description'] ?? null,
-            'district' => $data['district'],
-            'address' => $data['address'] ?? null,
-            'contact_phone' => $data['contact_phone'] ?? null,
-            'website' => $data['website'] ?? null,
-            'country' => $data['country'] ?? $brand->country ?? 'Sri Lanka',
-            'category' => $data['category'] ?? null,
-            'brand_type' => $data['brand_type'] ?? null,
-            'tagline' => $data['tagline'] ?? null,
-            'year_established' => $data['year_established'] ?? null,
-            'business_type' => $data['business_type'] ?? null,
-            'business_reg_no' => $data['business_reg_no'] ?? null,
-            'postal_code' => $data['postal_code'] ?? null,
-            'business_email' => $data['business_email'] ?? null,
-            'whatsapp' => $data['whatsapp'] ?? null,
-            'facebook_url' => $data['facebook_url'] ?? null,
-            'instagram_url' => $data['instagram_url'] ?? null,
-            'linkedin_url' => $data['linkedin_url'] ?? null,
-            'target_markets' => array_values($data['target_markets'] ?? []),
-            'shipping_methods' => array_values($data['shipping_methods'] ?? []),
-            'accepts_bulk' => $bulk,
-            'moq' => $bulk ? ($data['moq'] ?? null) : null,
-            'certifications' => array_values($data['certifications'] ?? []),
-            'quality_description' => $data['quality_description'] ?? null,
-        ]);
-
-        $disk = Storage::disk('public');
-
-        // logo and cover: one file each
-        foreach (['logo' => ['logo_path', 'brand-logos'], 'cover' => ['cover_path', 'brand-covers']] as $input => [$column, $folder]) {
-            if ($request->hasFile($input)) {
-                if ($brand->{$column}) {
-                    $disk->delete($brand->{$column});
-                }
-                $brand->{$column} = $request->file($input)->store($folder, 'public');
-            } elseif ($request->boolean('remove_'.$input) && $brand->{$column}) {
-                $disk->delete($brand->{$column});
-                $brand->{$column} = null;
-            }
-        }
-
-        // gallery images and certificate files: keep, remove some, add new
-        foreach (['gallery' => ['gallery', 'remove_gallery', 'brand-gallery'],
-                  'certificate_files' => ['certificate_files', 'remove_certificates', 'brand-certificates']] as $input => [$column, $removeKey, $folder]) {
-            $kept = (array) ($brand->{$column} ?? []);
-            $remove = array_values(array_intersect((array) $request->input($removeKey, []), $kept));
-
-            foreach ($remove as $path) {
-                $disk->delete($path);
-            }
-            $kept = array_values(array_diff($kept, $remove));
-
-            foreach ((array) $request->file($input, []) as $file) {
-                $kept[] = $file->store($folder, 'public');
-            }
-
-            $brand->{$column} = $kept;
-        }
-    }
-
-    private function validated(Request $request, ?Brand $brand): array
-    {
-        $phone = ['nullable', 'string', 'max:30', 'regex:/^\+?[0-9 ()\-]{7,25}$/'];
-
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:120', Rule::unique('brands', 'name')->ignore($brand?->id)],
-            'description' => ['nullable', 'string', 'max:2000'],
-            'district' => ['required', Rule::in(Brand::DISTRICTS)],
-            'address' => ['nullable', 'string', 'max:255'],
-            'contact_phone' => $phone,
-            'website' => ['nullable', 'url', 'max:255'],
-
-            'category' => ['nullable', Rule::in(BrandOptions::CATEGORIES)],
-            'brand_type' => ['nullable', Rule::in(BrandOptions::BRAND_TYPES)],
-            'tagline' => ['nullable', 'string', 'max:160'],
-            'year_established' => ['nullable', 'integer', 'min:1900', 'max:'.date('Y')],
-
-            'business_type' => ['nullable', Rule::in(BrandOptions::BUSINESS_TYPES)],
-            'business_reg_no' => ['nullable', 'string', 'max:60'],
-            'country' => ['nullable', Rule::in(BrandOptions::COUNTRIES)],
-            'postal_code' => ['nullable', 'string', 'max:20'],
-
-            'business_email' => ['nullable', 'email', 'max:255'],
-            'whatsapp' => $phone,
-            'facebook_url' => ['nullable', 'url', 'max:255'],
-            'instagram_url' => ['nullable', 'url', 'max:255'],
-            'linkedin_url' => ['nullable', 'url', 'max:255'],
-
-            'target_markets' => ['nullable', 'array'],
-            'target_markets.*' => [Rule::in(BrandOptions::TARGET_MARKETS)],
-            'shipping_methods' => ['nullable', 'array'],
-            'shipping_methods.*' => [Rule::in(BrandOptions::SHIPPING_METHODS)],
-            'accepts_bulk' => ['nullable', 'boolean'],
-            'moq' => ['nullable', 'integer', 'min:1', 'max:1000000'],
-
-            'certifications' => ['nullable', 'array'],
-            'certifications.*' => [Rule::in(BrandOptions::CERTIFICATIONS)],
-            'certificate_files' => ['nullable', 'array', 'max:'.self::MAX_CERTIFICATES],
-            'certificate_files.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:4096'],
-            'quality_description' => ['nullable', 'string', 'max:2000'],
-
-            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'remove_logo' => ['nullable', 'boolean'],
-            'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
-            'remove_cover' => ['nullable', 'boolean'],
-            'gallery' => ['nullable', 'array', 'max:'.self::MAX_GALLERY],
-            'gallery.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
-            'remove_gallery' => ['nullable', 'array'],
-            'remove_gallery.*' => ['string'],
-            'remove_certificates' => ['nullable', 'array'],
-            'remove_certificates.*' => ['string'],
-        ]);
-
-        $this->checkTotal($request, $brand, 'gallery', 'remove_gallery', 'gallery', self::MAX_GALLERY, 'You can keep up to 6 gallery images.');
-        $this->checkTotal($request, $brand, 'certificate_files', 'remove_certificates', 'certificate_files', self::MAX_CERTIFICATES, 'You can keep up to 4 certificate files.');
-
-        return $data;
-    }
-
-    /** existing files, minus the removed ones, plus the new ones must stay within the limit */
-    private function checkTotal(Request $request, ?Brand $brand, string $column, string $removeKey, string $field, int $max, string $message): void
-    {
-        $existing = (array) ($brand?->{$column} ?? []);
-        $removed = array_intersect((array) $request->input($removeKey, []), $existing);
-        $new = count((array) $request->file($field, []));
-
-        if (count($existing) - count($removed) + $new > $max) {
-            throw ValidationException::withMessages([$field => $message]);
-        }
-    }
-}
-
-===== app\Http\Controllers\SellerOrderController.php =====
-
-<?php
-
-namespace App\Http\Controllers;
-
-use App\Models\Order;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
-
-class SellerOrderController extends Controller
-{
-    public function index(Request $request): Response
-    {
-        $orders = Order::where('brand_id', $request->user()->brand->id)
-            ->orderByDesc('id')
-            ->get();
-
-        return Inertia::render('Seller/Orders/Index', ['orders' => $orders]);
-    }
-
-    public function ship(Request $request, Order $order): RedirectResponse
-    {
-        abort_unless($order->brand_id === $request->user()->brand->id, 403);
-
-        if (! $order->canBeShipped()) {
-            return back()->withErrors(['order' => 'Only a new order can be marked as shipped.']);
-        }
-
-        $order->update(['status' => Order::SHIPPED, 'shipped_at' => now()]);
-
-        return redirect()->route('seller.orders.index');
     }
 }

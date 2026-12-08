@@ -22,7 +22,7 @@ const form = useForm({
     year_established: b.year_established ?? '',
     business_type: b.business_type ?? '',
     business_reg_no: b.business_reg_no ?? '',
-    country: b.country ?? 'Sri Lanka',
+    country: 'Sri Lanka',
     postal_code: b.postal_code ?? '',
     district: b.district ?? '',
     address: b.address ?? '',
@@ -325,10 +325,10 @@ const hasServerErrors = computed(() => Object.keys(form.errors).length > 0);
                     <InputError class="mt-2" :message="errorFor('business_reg_no')" />
                 </div>
                 <div>
-                    <label for="country" class="text-sm font-semibold">Country</label>
-                    <select id="country" v-model="form.country" :class="field">
+                    <label for="country" class="text-sm font-semibold">Country <span class="font-normal text-[#14241B]/50">(Sri Lankan brands only)</span></label>
+                    <select id="country" v-model="form.country" :class="field" disabled>
                         <option value="" disabled>Select a country</option>
-                        <option v-for="o in options.countries" :key="o" :value="o">{{ o }}</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
                     </select>
                     <InputError class="mt-2" :message="errorFor('country')" />
                 </div>

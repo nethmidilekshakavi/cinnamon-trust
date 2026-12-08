@@ -100,7 +100,7 @@ class ProductController extends Controller
     private function options(): array
     {
         return [
-            'categories' => Category::orderBy('id')->get(['id', 'name']),
+            'categories' => Category::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(['id', 'name']),
             'qualityLevels' => Product::QUALITY_LEVELS,
             'grades' => Product::GRADES,
             'growingMethods' => Product::GROWING_METHODS,

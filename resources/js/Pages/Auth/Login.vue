@@ -27,7 +27,7 @@ const submit = () => {
     <Head title="Log in" />
 
     <div class="grid min-h-screen bg-[#FBF6EA] lg:grid-cols-2">
-        <div class="relative hidden overflow-hidden p-14 text-white lg:flex lg:flex-col lg:justify-between [&>*]:relative [&>*]:z-10" style="background-image: url('/images/auth/side.jpg'), linear-gradient(135deg, #0B3B2C, #14503A 55%, #8A5427); background-size: cover; background-position: center;">
+        <div class="relative hidden overflow-hidden p-14 text-white lg:flex lg:flex-col lg:justify-between [&>*]:relative [&>*]:z-10" style="background-image: url('/images/auth/a46c193ad095787a7cae5413dda85e26.jpg'), linear-gradient(135deg, #0B3B2C, #14503A 55%, #8A5427); background-size: cover; background-position: center;">
             <div style="position:absolute;inset:0;z-index:0;background:linear-gradient(180deg, rgba(11,59,44,0.80), rgba(11,59,44,0.50) 50%, rgba(11,59,44,0.88));"></div>
             <Link href="/" class="flex items-center gap-3">
                 <span class="grid h-20 w-20 place-items-center overflow-hidden rounded-full bg-white ring-4 ring-[#E3B04B]/80">

@@ -158,7 +158,7 @@ class SellerBrandController extends Controller
 
             'business_type' => ['nullable', Rule::in(BrandOptions::BUSINESS_TYPES)],
             'business_reg_no' => ['nullable', 'string', 'max:60'],
-            'country' => ['nullable', Rule::in(BrandOptions::COUNTRIES)],
+            'country' => ['nullable', Rule::in(['Sri Lanka'])],
             'postal_code' => ['nullable', 'string', 'max:20'],
 
             'business_email' => ['nullable', 'email', 'max:255'],

@@ -67,7 +67,7 @@ class BrandApprovalTest extends TestCase
 
     public function test_admin_goes_to_the_approval_list_after_login(): void
     {
-        $this->actingAs($this->admin())->get('/dashboard')->assertRedirect(route('admin.brands.index'));
+        $this->actingAs($this->admin())->get('/dashboard')->assertRedirect(route('admin.dashboard'));
     }
 
     public function test_approving_emails_the_seller_and_opens_the_seller_area(): void

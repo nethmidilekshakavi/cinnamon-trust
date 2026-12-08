@@ -10,6 +10,7 @@ const isSeller = computed(() => !!usePage().props.isSeller);
 
 <template>
     <div class="flex min-h-screen flex-col bg-[#FFF9EC] text-[#14241B]">
+        <div v-if="$page.props.site?.announcement" class="bg-[#E3B04B] px-4 py-2 text-center text-sm font-bold text-[#14241B]">{{ $page.props.site.announcement }}</div>
         <header class="bg-[#0B3B2C] text-white">
             <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
                 <Link href="/" class="flex items-center gap-3">
