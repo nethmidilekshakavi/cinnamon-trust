@@ -1,0 +1,570 @@
+// Generated knowledge base for the Cinnamon Trust assistant (ASCII only, Sinhala as \u escapes)
+export const KB = [
+ {
+  "id": "greet",
+  "k": [
+   "hello",
+   "hey",
+   "good morning",
+   "good evening",
+   "ayubowan",
+   "ayubovan",
+   "\u0d86\u0dba\u0dd4\u0db6\u0ddd\u0dc0\u0db1\u0dca",
+   "\u0dc4\u0dd9\u0dbd\u0ddd"
+  ],
+  "exact": [
+   "hi"
+  ],
+  "en": "Hello! I am the Cinnamon Trust assistant. Ask me about our address, contact details, creating an account, selling, buying or payments.",
+  "si": "\u0d86\u0dba\u0dd4\u0db6\u0ddd\u0dc0\u0db1\u0dca! \u0db8\u0db8 Cinnamon Trust \u0dc3\u0dc4\u0dcf\u0dba\u0d9a\u0dba\u0dcf. \u0d85\u0db4\u0d9c\u0dda \u0dbd\u0dd2\u0db4\u0dd2\u0db1\u0dba, \u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0 \u0d9a\u0dbb \u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0dda \u0dc0\u0dd2\u0dc3\u0dca\u0dad\u0dbb, \u0d9c\u0dd2\u0dab\u0dd4\u0db8\u0d9a\u0dca \u0dc3\u0dd1\u0daf\u0dd3\u0db8, \u0dc0\u0dd2\u0d9a\u0dd2\u0dab\u0dd3\u0db8, \u0db8\u0dd2\u0dbd\u0daf\u0dd3 \u0d9c\u0dd0\u0db1\u0dd3\u0db8 \u0dc4\u0ddd \u0d9c\u0dd9\u0dc0\u0dd3\u0db8\u0dca \u0d9c\u0dd0\u0db1 \u0db8\u0d9c\u0dd9\u0db1\u0dca \u0d85\u0dc4\u0db1\u0dca\u0db1.",
+  "links": []
+ },
+ {
+  "id": "address",
+  "k": [
+   "address",
+   "location",
+   "where are you",
+   "where is your",
+   "located",
+   "adaresaya",
+   "lipinaya",
+   "katakada",
+   "kohe thiyenne",
+   "\u0dbd\u0dd2\u0db4\u0dd2\u0db1\u0dba",
+   "\u0dbd\u0dd2\u0db4\u0dd2\u0db1",
+   "\u0db4\u0dd2\u0dc4\u0dd2\u0da7\u0dcf",
+   "\u0d9a\u0ddc\u0dc4\u0dd9\u0daf"
+  ],
+  "en": "Our address is 31/3, Jayasinha Mawatha, Beruwala, Sri Lanka.",
+  "si": "\u0d85\u0db4\u0d9c\u0dda \u0dbd\u0dd2\u0db4\u0dd2\u0db1\u0dba: 31/3, \u0da2\u0dba\u0dc3\u0dd2\u0d82\u0dc4 \u0db8\u0dcf\u0dc0\u0dad, \u0db6\u0dda\u0dbb\u0dd4\u0dc0\u0dbd, \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0.",
+  "links": [
+   {
+    "en": "About us",
+    "si": "\u0d85\u0db4 \u0d9c\u0dd0\u0db1",
+    "href": "/about"
+   }
+  ]
+ },
+ {
+  "id": "phone",
+  "k": [
+   "phone",
+   "telephone",
+   "call you",
+   "mobile",
+   "hotline",
+   "number",
+   "whatsapp",
+   "dhurakathana",
+   "dura kathana",
+   "\u0daf\u0dd4\u0dbb\u0d9a\u0dae\u0db1",
+   "\u0dc6\u0ddd\u0db1\u0dca",
+   "\u0d85\u0d82\u0d9a\u0dba",
+   "\u0d85\u0db8\u0dad\u0db1\u0dca\u0db1"
+  ],
+  "en": "You can call us on 077 272 8738 or 070 772 8738.",
+  "si": "\u0d94\u0db6\u0da7 \u0d85\u0db4\u0da7 077 272 8738 \u0dc4\u0ddd 070 772 8738 \u0d85\u0d82\u0d9a\u0dc0\u0dbd\u0da7 \u0d85\u0db8\u0dad\u0db1\u0dca\u0db1 \u0db4\u0dd4\u0dc5\u0dd4\u0dc0\u0db1\u0dca.",
+  "links": []
+ },
+ {
+  "id": "email",
+  "k": [
+   "email",
+   "e-mail",
+   "mail address",
+   "gmail",
+   "\u0d8a\u0db8\u0dda\u0dbd\u0dca",
+   "\u0d8a-\u0db8\u0dda\u0dbd\u0dca",
+   "\u0dc0\u0dd2\u0daf\u0dca\u200d\u0dba\u0dd4\u0dad\u0dca"
+  ],
+  "en": "Email us at cinnamontrust.lk@gmail.com.",
+  "si": "cinnamontrust.lk@gmail.com \u0dc0\u0dd9\u0dad \u0d8a\u0db8\u0dda\u0dbd\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1.",
+  "links": []
+ },
+ {
+  "id": "contact",
+  "k": [
+   "contact",
+   "contact details",
+   "reach you",
+   "get in touch",
+   "support",
+   "help desk",
+   "sambandha",
+   "\u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0",
+   "\u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0\u0dad\u0dcf"
+  ],
+  "en": "You can reach Cinnamon Trust at: 31/3, Jayasinha Mawatha, Beruwala, Sri Lanka. Phone: 077 272 8738 / 070 772 8738. Email: cinnamontrust.lk@gmail.com.",
+  "si": "Cinnamon Trust \u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0 \u0d9a\u0dbb \u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0da7: 31/3, \u0da2\u0dba\u0dc3\u0dd2\u0d82\u0dc4 \u0db8\u0dcf\u0dc0\u0dad, \u0db6\u0dda\u0dbb\u0dd4\u0dc0\u0dbd, \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0. \u0daf\u0dd4\u0dbb\u0d9a\u0dae\u0db1: 077 272 8738 / 070 772 8738. \u0d8a\u0db8\u0dda\u0dbd\u0dca: cinnamontrust.lk@gmail.com.",
+  "links": []
+ },
+ {
+  "id": "about",
+  "k": [
+   "what is cinnamon trust",
+   "about you",
+   "about us",
+   "who are you",
+   "what do you do",
+   "this website",
+   "this site",
+   "apa gana",
+   "\u0d85\u0db4 \u0d9c\u0dd0\u0db1",
+   "\u0d94\u0db6 \u0d9a\u0dc0\u0dd4\u0daf",
+   "\u0db8\u0ddc\u0d9a\u0d9a\u0dca\u0daf \u0db8\u0dda"
+  ],
+  "en": "Cinnamon Trust is a marketplace for genuine Ceylon cinnamon. Sri Lankan cinnamon brands sell here, buyers in Sri Lanka and abroad order, and ratings come only from verified buyers. This is a student project (prototype).",
+  "si": "Cinnamon Trust \u0dba\u0db1\u0dd4 \u0dc3\u0dd0\u0db6\u0dd1 \u0dbd\u0d82\u0d9a\u0dcf \u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4 \u0dc3\u0db3\u0dc4\u0dcf \u0dc0\u0dd9\u0dc5\u0db3\u0db4\u0ddc\u0dc5\u0d9a\u0dd2. \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0\u0dda \u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4 \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8 \u0db8\u0dd9\u0dc4\u0dd2 \u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0dba\u0dd2; \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0\u0dda \u0dc3\u0dc4 \u0dc0\u0dd2\u0daf\u0dda\u0dc1\u0dc0\u0dbd \u0d9c\u0dd0\u0db1\u0dd4\u0db8\u0dca\u0d9a\u0dbb\u0dd4\u0dc0\u0db1\u0dca \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca \u0d9a\u0dbb\u0dba\u0dd2; \u0d87\u0d9c\u0dba\u0dd3\u0db8\u0dca \u0dbd\u0dd0\u0db6\u0dd9\u0db1\u0dca\u0db1\u0dda \u0dad\u0dc4\u0dc0\u0dd4\u0dbb\u0dd4 \u0d9a\u0dc5 \u0d9c\u0dd0\u0db1\u0dd4\u0db8\u0dca\u0d9a\u0dbb\u0dd4\u0dc0\u0db1\u0dca\u0d9c\u0dd9\u0db1\u0dd2. \u0db8\u0dd9\u0dba \u0dc3\u0dd2\u0dc3\u0dd4\u0dc0\u0dd9\u0d9a\u0dd4\u0d9c\u0dda \u0dc0\u0dca\u200d\u0dba\u0dcf\u0db4\u0dd8\u0dad\u0dd2\u0dba\u0d9a\u0dd2 (\u0d86\u0daf\u0dbb\u0dca\u0dc1\u0d9a\u0dba\u0d9a\u0dd2).",
+  "links": [
+   {
+    "en": "About us",
+    "si": "\u0d85\u0db4 \u0d9c\u0dd0\u0db1",
+    "href": "/about"
+   }
+  ]
+ },
+ {
+  "id": "account",
+  "k": [
+   "create account",
+   "create an account",
+   "make an account",
+   "new account",
+   "sign up",
+   "signup",
+   "register",
+   "registration",
+   "account hadanne",
+   "account hadanna",
+   "account ekak",
+   "account",
+   "gewath",
+   "\u0d9c\u0dd2\u0dab\u0dd4\u0db8\u0d9a\u0dca",
+   "\u0d9c\u0dd2\u0dab\u0dd4\u0db8",
+   "\u0dbd\u0dd2\u0dba\u0dcf\u0db4\u0daf\u0dd2\u0d82\u0da0\u0dd2"
+  ],
+  "en": "To create an account: click Register, enter your name, email and password, and confirm. You will get a welcome email. You can browse products without an account, but you need one to order.",
+  "si": "\u0d9c\u0dd2\u0dab\u0dd4\u0db8\u0d9a\u0dca \u0dc3\u0dd1\u0daf\u0dd3\u0db8\u0da7: Register \u0d94\u0db6\u0dcf, \u0d94\u0db6\u0dda \u0db1\u0db8, \u0d8a\u0db8\u0dda\u0dbd\u0dca \u0dc3\u0dc4 \u0db8\u0dd4\u0dbb\u0db4\u0daf\u0dba \u0d87\u0dad\u0dd4\u0dc5\u0dad\u0dca \u0d9a\u0dbb \u0dad\u0dc4\u0dc0\u0dd4\u0dbb\u0dd4 \u0d9a\u0dbb\u0db1\u0dca\u0db1. \u0d94\u0db6\u0da7 \u0db4\u0dd2\u0dc5\u0dd2\u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0dda \u0d8a\u0db8\u0dda\u0dbd\u0dba\u0d9a\u0dca \u0dbd\u0dd0\u0db6\u0dda. \u0d9c\u0dd2\u0dab\u0dd4\u0db8\u0d9a\u0dca \u0db1\u0dd0\u0dad\u0dd2\u0dc0 \u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1 \u0db6\u0dd0\u0dbd\u0dd2\u0dba \u0dc4\u0dd0\u0d9a; \u0db1\u0db8\u0dd4\u0dad\u0dca \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0da7 \u0d9c\u0dd2\u0dab\u0dd4\u0db8\u0d9a\u0dca \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba\u0dba\u0dd2.",
+  "links": [
+   {
+    "en": "Register",
+    "si": "\u0dbd\u0dd2\u0dba\u0dcf\u0db4\u0daf\u0dd2\u0d82\u0da0\u0dd2 \u0dc0\u0db1\u0dca\u0db1",
+    "href": "/register"
+   }
+  ]
+ },
+ {
+  "id": "login",
+  "k": [
+   "log in",
+   "login",
+   "sign in",
+   "forgot password",
+   "reset password",
+   "forgot my password",
+   "password",
+   "muradaya",
+   "\u0db8\u0dd4\u0dbb\u0db4\u0daf",
+   "\u0dbd\u0ddc\u0d9c\u0dca \u0dc0\u0db1\u0dca\u0db1",
+   "\u0dbd\u0ddc\u0d9c\u0dd2\u0db1\u0dca"
+  ],
+  "en": "Click Log in and enter your email and password. If you forgot your password, use 'Forgot your password?' on the login page.",
+  "si": "Log in \u0d94\u0db6\u0dcf \u0d94\u0db6\u0dda \u0d8a\u0db8\u0dda\u0dbd\u0dca \u0dc3\u0dc4 \u0db8\u0dd4\u0dbb\u0db4\u0daf\u0dba \u0d87\u0dad\u0dd4\u0dc5\u0dad\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1. \u0db8\u0dd4\u0dbb\u0db4\u0daf\u0dba \u0d85\u0db8\u0dad\u0d9a \u0db1\u0db8\u0dca login \u0db4\u0dd2\u0da7\u0dd4\u0dc0\u0dda 'Forgot your password?' \u0db7\u0dcf\u0dc0\u0dd2\u0dad\u0dcf \u0d9a\u0dbb\u0db1\u0dca\u0db1.",
+  "links": [
+   {
+    "en": "Log in",
+    "si": "\u0dbd\u0ddc\u0d9c\u0dca \u0dc0\u0db1\u0dca\u0db1",
+    "href": "/login"
+   },
+   {
+    "en": "Forgot password",
+    "si": "\u0db8\u0dd4\u0dbb\u0db4\u0daf\u0dba \u0d85\u0db8\u0dad\u0d9a\u0dba\u0dd2",
+    "href": "/forgot-password"
+   }
+  ]
+ },
+ {
+  "id": "sell",
+  "k": [
+   "how to sell",
+   "sell",
+   "seller",
+   "become a seller",
+   "sell on",
+   "seller account",
+   "start selling",
+   "sell my",
+   "sell cinnamon",
+   "i want to sell",
+   "brand registration",
+   "register my brand",
+   "register a brand",
+   "wikunanna",
+   "wikinna",
+   "\u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0db1\u0dca\u0db1",
+   "\u0dc0\u0dd2\u0d9a\u0dd2\u0dab\u0dd3\u0db8",
+   "\u0dc0\u0dd2\u0d9a\u0dd4\u0dab",
+   "\u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0dd4\u0db8\u0dca\u0d9a\u0dbb\u0dd4"
+  ],
+  "en": "Only Sri Lankan brands that make products from Ceylon cinnamon can sell here. To sell: log in (or register), then click 'Sell on Cinnamon Trust' and fill in the brand form (6 short steps). The Cinnamon Trust team reviews it and emails you when it is approved. Then you can add products.",
+  "si": "\u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0\u0dda \u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4 \u0dc0\u0dbd\u0dd2\u0db1\u0dca \u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1 \u0dc3\u0dcf\u0daf\u0db1 \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0dcf\u0d82\u0d9a\u0dd2\u0d9a \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8 \u0db4\u0db8\u0dab\u0d9a\u0dca \u0db8\u0dd9\u0dc4\u0dd2 \u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0db1\u0dca\u0db1 \u0db4\u0dd4\u0dc5\u0dd4\u0dc0\u0db1\u0dca. \u0dc0\u0dd2\u0d9a\u0dd2\u0dab\u0dd3\u0db8\u0da7: \u0dbd\u0ddc\u0d9c\u0dca \u0dc0\u0dd3 (\u0dc4\u0ddd \u0dbd\u0dd2\u0dba\u0dcf\u0db4\u0daf\u0dd2\u0d82\u0da0\u0dd2 \u0dc0\u0dd3) 'Sell on Cinnamon Trust' \u0d94\u0db6\u0dcf \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8 \u0db4\u0ddd\u0dbb\u0db8\u0dba (\u0d9a\u0dd9\u0da7\u0dd2 \u0db4\u0dd2\u0dba\u0dc0\u0dbb 6\u0d9a\u0dca) \u0db4\u0dd4\u0dbb\u0dc0\u0db1\u0dca\u0db1. Cinnamon Trust \u0d9a\u0dab\u0dca\u0da9\u0dcf\u0dba\u0db8 \u0d91\u0dba \u0db4\u0dbb\u0dd3\u0d9a\u0dca\u0dc2\u0dcf \u0d9a\u0dbb \u0d85\u0db1\u0dd4\u0db8\u0dad \u0dc0\u0dd6 \u0dc0\u0dd2\u0da7 \u0d94\u0db6\u0da7 \u0d8a\u0db8\u0dda\u0dbd\u0dba\u0d9a\u0dca \u0d91\u0dc0\u0dba\u0dd2. \u0d89\u0db1\u0dca\u0db4\u0dc3\u0dd4 \u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1 \u0d91\u0d9a\u0dad\u0dd4 \u0d9a\u0dc5 \u0dc4\u0dd0\u0d9a.",
+  "links": [
+   {
+    "en": "Sell on Cinnamon Trust",
+    "si": "Cinnamon Trust \u0dc4\u0dd2 \u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0db1\u0dca\u0db1",
+    "href": "/sell"
+   }
+  ]
+ },
+ {
+  "id": "approval",
+  "k": [
+   "approval",
+   "approve",
+   "approved",
+   "declined",
+   "waiting for approval",
+   "pending",
+   "how long",
+   "welcome card",
+   "\u0d85\u0db1\u0dd4\u0db8\u0dad",
+   "\u0d85\u0db1\u0dd4\u0db8\u0dd0\u0dad\u0dd2",
+   "\u0db4\u0dd2\u0dc5\u0dd2\u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0dda \u0d9a\u0dcf\u0da9\u0dca\u0db4\u0dad"
+  ],
+  "en": "After you send the brand form, your application is 'Waiting for approval'. Our team checks the details, may message you for more information (you can reply on the waiting page), and emails you when it is approved or if changes are needed. After approval you can print your welcome card.",
+  "si": "\u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8 \u0db4\u0ddd\u0dbb\u0db8\u0dba \u0dba\u0dd0\u0dc0\u0dd6 \u0db4\u0dc3\u0dd4 \u0d94\u0db6\u0dda \u0d85\u0dba\u0daf\u0dd4\u0db8\u0dca\u0db4\u0dad 'Waiting for approval' \u0dc0\u0dda. \u0d85\u0db4\u0d9c\u0dda \u0d9a\u0dab\u0dca\u0da9\u0dcf\u0dba\u0db8 \u0dc0\u0dd2\u0dc3\u0dca\u0dad\u0dbb \u0db4\u0dbb\u0dd3\u0d9a\u0dca\u0dc2\u0dcf \u0d9a\u0dbb, \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba \u0db1\u0db8\u0dca \u0dc0\u0dd0\u0da9\u0dd2\u0db4\u0dd4\u0dbb \u0dad\u0ddc\u0dbb\u0dad\u0dd4\u0dbb\u0dd4 \u0d89\u0dbd\u0dca\u0dbd\u0dcf \u0db4\u0dab\u0dd2\u0dc0\u0dd2\u0da9\u0dba\u0d9a\u0dca \u0d91\u0dc0\u0dba\u0dd2 (\u0dbb\u0dd0\u0db3\u0dd3 \u0dc3\u0dd2\u0da7\u0dd2\u0db1 \u0db4\u0dd2\u0da7\u0dd4\u0dc0\u0dda\u0daf\u0dd3 \u0d94\u0db6\u0da7 \u0db4\u0dd2\u0dc5\u0dd2\u0dad\u0dd4\u0dbb\u0dd4 \u0daf\u0dd2\u0dba \u0dc4\u0dd0\u0d9a). \u0d85\u0db1\u0dd4\u0db8\u0dad \u0dc0\u0dd6 \u0dc0\u0dd2\u0da7 \u0dc4\u0ddd \u0dc0\u0dd9\u0db1\u0dc3\u0dca\u0d9a\u0db8\u0dca \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba \u0db1\u0db8\u0dca \u0d8a\u0db8\u0dda\u0dbd\u0dba\u0d9a\u0dca \u0dbd\u0dd0\u0db6\u0dda. \u0d85\u0db1\u0dd4\u0db8\u0dad \u0dc0\u0dd6 \u0db4\u0dc3\u0dd4 \u0db4\u0dd2\u0dc5\u0dd2\u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0dda \u0d9a\u0dcf\u0da9\u0dca\u0db4\u0dad \u0db8\u0dd4\u0daf\u0dca\u200d\u0dbb\u0dab\u0dba \u0d9a\u0dc5 \u0dc4\u0dd0\u0d9a.",
+  "links": []
+ },
+ {
+  "id": "buy",
+  "k": [
+   "how to buy",
+   "how to order",
+   "place an order",
+   "place order",
+   "want to buy",
+   "buy cinnamon",
+   "purchase",
+   "order eka",
+   "gannawa",
+   "ganna",
+   "\u0db8\u0dd2\u0dbd\u0daf\u0dd3",
+   "\u0d87\u0dab\u0dc0\u0dd4\u0db8",
+   "\u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1\u0dda"
+  ],
+  "en": "To buy: open the Marketplace, choose a product, click Order, enter your delivery details and pay. You can follow your order under My orders.",
+  "si": "\u0db8\u0dd2\u0dbd\u0daf\u0dd3 \u0d9c\u0dd0\u0db1\u0dd3\u0db8\u0da7: Marketplace \u0dc0\u0dd2\u0dc0\u0dd8\u0dad \u0d9a\u0dbb \u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1\u0dba\u0d9a\u0dca \u0dad\u0ddd\u0dbb\u0dcf Order \u0d94\u0db6\u0dcf, \u0db6\u0dd9\u0daf\u0dcf\u0dc4\u0dd0\u0dbb\u0dd3\u0db8\u0dda \u0dc0\u0dd2\u0dc3\u0dca\u0dad\u0dbb \u0daf\u0dd3 \u0d9c\u0dd9\u0dc0\u0db1\u0dca\u0db1. \u0d94\u0db6\u0dda \u0d87\u0dab\u0dc0\u0dd4\u0db8 My orders \u0dc4\u0dd2 \u0db6\u0dbd\u0db1\u0dca\u0db1 \u0db4\u0dd4\u0dc5\u0dd4\u0dc0\u0db1\u0dca.",
+  "links": [
+   {
+    "en": "Marketplace",
+    "si": "\u0dc0\u0dd9\u0dc5\u0db3\u0db4\u0ddc\u0dc5",
+    "href": "/market"
+   },
+   {
+    "en": "My orders",
+    "si": "\u0db8\u0d9c\u0dda \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca",
+    "href": "/orders"
+   }
+  ]
+ },
+ {
+  "id": "payment",
+  "k": [
+   "payment",
+   "pay ",
+   "paying",
+   "payhere",
+   "card",
+   "credit card",
+   "debit card",
+   "price",
+   "currency",
+   "dollar",
+   "rupee",
+   "lkr",
+   "usd",
+   "gewanna",
+   "geweem",
+   "\u0d9c\u0dd9\u0dc0\u0dd3",
+   "\u0d9c\u0dd9\u0dc0\u0dd3\u0db8",
+   "\u0d9c\u0dd9\u0dc0\u0db1\u0dca\u0db1",
+   "\u0db8\u0dd2\u0dbd",
+   "\u0da9\u0ddc\u0dbd\u0dbb\u0dca",
+   "\u0dbb\u0dd4\u0db4\u0dd2\u0dba\u0dbd\u0dca"
+  ],
+  "en": "Payments use PayHere (card payment). If your delivery country is Sri Lanka you pay in rupees (LKR); for other countries you pay in US dollars (USD). Prices are shown in both. Note: this is a student prototype using PayHere test (sandbox) mode.",
+  "si": "\u0d9c\u0dd9\u0dc0\u0dd3\u0db8\u0dca PayHere (\u0d9a\u0dcf\u0da9\u0dca\u0db4\u0dad\u0dca) \u0db8\u0d9c\u0dd2\u0db1\u0dca \u0dc3\u0dd2\u0daf\u0dd4 \u0dc0\u0dda. \u0db6\u0dd9\u0daf\u0dcf\u0dc4\u0dd0\u0dbb\u0dd3\u0db8\u0dda \u0dbb\u0da7 \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0 \u0db1\u0db8\u0dca \u0dbb\u0dd4\u0db4\u0dd2\u0dba\u0dbd\u0dca (LKR) \u0dc0\u0dbd\u0dd2\u0db1\u0dca \u0daf, \u0dc0\u0dd9\u0db1\u0dad\u0dca \u0dbb\u0da7\u0dc0\u0dbd\u0dca \u0dc3\u0db3\u0dc4\u0dcf \u0da9\u0ddc\u0dbd\u0dbb\u0dca (USD) \u0dc0\u0dbd\u0dd2\u0db1\u0dca \u0daf \u0d9c\u0dd9\u0dc0\u0db1\u0dd4 \u0dbd\u0dd0\u0db6\u0dda. \u0db8\u0dd2\u0dbd \u0daf\u0dd9\u0d9a\u0dd9\u0db1\u0dca\u0db8 \u0db4\u0dd9\u0db1\u0dca\u0dc0\u0dba\u0dd2. \u0dc3\u0da7\u0dc4\u0db1: \u0db8\u0dd9\u0dba PayHere \u0db4\u0dbb\u0dd3\u0d9a\u0dca\u0dc2\u0dab (sandbox) \u0d9a\u0dca\u200d\u0dbb\u0db8\u0dba \u0db7\u0dcf\u0dc0\u0dd2\u0dad\u0dcf \u0d9a\u0dbb\u0db1 \u0dc3\u0dd2\u0dc3\u0dd4 \u0dc0\u0dca\u200d\u0dba\u0dcf\u0db4\u0dd8\u0dad\u0dd2\u0dba\u0d9a\u0dd2.",
+  "links": []
+ },
+ {
+  "id": "shipping",
+  "k": [
+   "delivery",
+   "deliver",
+   "shipping",
+   "ship ",
+   "shipped",
+   "track",
+   "tracking",
+   "international",
+   "abroad",
+   "worldwide",
+   "bedaharina",
+   "\u0db6\u0dd9\u0daf\u0dcf\u0dc4\u0dd0",
+   "\u0db6\u0dd9\u0daf\u0dcf \u0dc4\u0dd0",
+   "\u0db6\u0dd9\u0daf\u0dcf\u0dc4\u0dbb\u0dd2\u0db1",
+   "\u0dba\u0dc0\u0db1\u0dca\u0db1\u0dda",
+   "\u0dc0\u0dd2\u0daf\u0dda\u0dc1"
+  ],
+  "en": "Each brand ships its own orders to Sri Lanka and abroad. After you order, the seller packs and ships it, and you can see the status (placed, shipped, delivered) under My orders. When it arrives, press 'Received' so you can rate the brand.",
+  "si": "\u0dc3\u0dd1\u0db8 \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8\u0dba\u0d9a\u0dca\u0db8 \u0dad\u0db8\u0db1\u0dca\u0d9c\u0dda \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0\u0da7 \u0dc3\u0dc4 \u0dc0\u0dd2\u0daf\u0dda\u0dc1\u0dc0\u0dbd\u0da7 \u0d91\u0dc0\u0dba\u0dd2. \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca \u0d9a\u0dc5 \u0db4\u0dc3\u0dd4 \u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0dd4\u0db8\u0dca\u0d9a\u0dbb\u0dd4 \u0d91\u0dba \u0d87\u0dc3\u0dd4\u0dbb\u0dd4\u0db8\u0dca \u0d9a\u0dbb \u0dba\u0dc0\u0dba\u0dd2; \u0dad\u0dad\u0dca\u0dad\u0dca\u0dc0\u0dba (placed, shipped, delivered) My orders \u0dc4\u0dd2 \u0db6\u0dbd\u0db1\u0dca\u0db1. \u0dbd\u0dd0\u0db6\u0dd4\u0dab\u0dd4 \u0db4\u0dc3\u0dd4 'Received' \u0d94\u0db6\u0dcf \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8\u0dba \u0d87\u0d9c\u0dba\u0dd3\u0db8\u0da7 \u0dbd\u0d9a\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1.",
+  "links": [
+   {
+    "en": "My orders",
+    "si": "\u0db8\u0d9c\u0dda \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca",
+    "href": "/orders"
+   }
+  ]
+ },
+ {
+  "id": "cancel",
+  "k": [
+   "cancel",
+   "cancel order",
+   "cancel my order",
+   "avalanga",
+   "\u0d85\u0dc0\u0dbd\u0d82\u0d9c\u0dd4"
+  ],
+  "en": "You can cancel a new order from My orders before it is shipped.",
+  "si": "\u0d87\u0dab\u0dc0\u0dd4\u0db8 \u0dba\u0dc0\u0db1\u0dca\u0db1\u0da7 \u0db4\u0dd9\u0dbb My orders \u0dc4\u0dd2 \u0d91\u0dba \u0d85\u0dc0\u0dbd\u0d82\u0d9c\u0dd4 \u0d9a\u0dc5 \u0dc4\u0dd0\u0d9a.",
+  "links": [
+   {
+    "en": "My orders",
+    "si": "\u0db8\u0d9c\u0dda \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca",
+    "href": "/orders"
+   }
+  ]
+ },
+ {
+  "id": "rating",
+  "k": [
+   "rating",
+   "rate",
+   "review",
+   "reviews",
+   "stars",
+   "feedback",
+   "\u0d87\u0d9c\u0dba\u0dd3\u0db8",
+   "\u0dc3\u0db8\u0dcf\u0dbd\u0ddd\u0da0\u0db1",
+   "\u0dbb\u0dda\u0da7\u0dd2\u0db1\u0dca",
+   "\u0dad\u0dbb\u0dd4"
+  ],
+  "en": "Only buyers who received their order can rate a brand (1 to 5 stars), so ratings are genuine.",
+  "si": "\u0d87\u0dab\u0dc0\u0dd4\u0db8 \u0dbd\u0dd0\u0db6\u0dd4\u0dab\u0dd4 \u0d9c\u0dd0\u0db1\u0dd4\u0db8\u0dca\u0d9a\u0dbb\u0dd4\u0dc0\u0db1\u0dca\u0da7 \u0db4\u0db8\u0dab\u0d9a\u0dca \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8\u0dba\u0d9a\u0dca \u0d87\u0d9c\u0dba\u0dd3\u0db8\u0da7 (\u0dad\u0dbb\u0dd4 1-5) \u0dc4\u0dd0\u0d9a\u0dd2 \u0db1\u0dd2\u0dc3\u0dcf \u0d87\u0d9c\u0dba\u0dd3\u0db8\u0dca \u0dc3\u0dd0\u0db6\u0dd1\u0dc0\u0dda.",
+  "links": []
+ },
+ {
+  "id": "verify",
+  "k": [
+   "verify",
+   "verification",
+   "batch code",
+   "qr",
+   "qr code",
+   "scan",
+   "genuine",
+   "authentic",
+   "original",
+   "\u0dad\u0dc4\u0dc0\u0dd4\u0dbb\u0dd4",
+   "\u0db4\u0dbb\u0dd3\u0d9a\u0dca\u0dc2\u0dcf \u0d9a\u0dbb\u0db1\u0dca\u0db1",
+   "\u0dad\u0ddc\u0d9c \u0d9a\u0dda\u0dad"
+  ],
+  "en": "Use Verify to check a batch code or scan the QR code on a product to see where it came from.",
+  "si": "\u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1\u0dba\u0d9a \u0dad\u0ddc\u0d9c \u0d9a\u0dda\u0dad\u0dba \u0db4\u0dbb\u0dd3\u0d9a\u0dca\u0dc2\u0dcf \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0da7 \u0dc4\u0ddd QR \u0d9a\u0dda\u0dad\u0dba \u0dc3\u0dca\u0d9a\u0dd1\u0db1\u0dca \u0d9a\u0dd2\u0dbb\u0dd3\u0db8\u0da7 Verify \u0db7\u0dcf\u0dc0\u0dd2\u0dad\u0dcf \u0d9a\u0dbb\u0db1\u0dca\u0db1.",
+  "links": [
+   {
+    "en": "Verify a batch",
+    "si": "\u0dad\u0ddc\u0d9c\u0dba\u0d9a\u0dca \u0dad\u0dc4\u0dc0\u0dd4\u0dbb\u0dd4 \u0d9a\u0dbb\u0db1\u0dca\u0db1",
+    "href": "/verify"
+   }
+  ]
+ },
+ {
+  "id": "products",
+  "k": [
+   "products",
+   "product",
+   "what do you sell",
+   "cinnamon sticks",
+   "cinnamon powder",
+   "cinnamon tea",
+   "cinnamon oil",
+   "quills",
+   "varieties",
+   "catalog",
+   "kuruda",
+   "\u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4",
+   "\u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1",
+   "\u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1\u0dba"
+  ],
+  "en": "You can find cinnamon sticks and quills, cinnamon powder, tea, oil and more from Sri Lankan brands. Every product shows grade, ingredients, quantity, dates and batch code.",
+  "si": "\u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0\u0dda \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8 \u0dc0\u0dbd\u0dd2\u0db1\u0dca \u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4 \u0d9a\u0dd6\u0dbb\u0dd4, \u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4 \u0d9a\u0dd4\u0da9\u0dd4, \u0dad\u0dda, \u0dad\u0dd9\u0dbd\u0dca \u0dc3\u0dc4 \u0dad\u0dc0\u0dad\u0dca \u0db6\u0ddc\u0dc4\u0ddd \u0daf\u0dda \u0d94\u0db6\u0da7 \u0dc3\u0ddc\u0dba\u0dcf\u0d9c\u0dad \u0dc4\u0dd0\u0d9a. \u0dc3\u0dd1\u0db8 \u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1\u0dba\u0d9a\u0db8 \u0dc1\u0dca\u200d\u0dbb\u0dda\u0dab\u0dd2\u0dba, \u0d85\u0db8\u0dd4\u0daf\u0dca\u200d\u0dbb\u0dc0\u0dca\u200d\u0dba, \u0db4\u0dca\u200d\u0dbb\u0db8\u0dcf\u0dab\u0dba, \u0daf\u0dd2\u0db1\u0dba\u0db1\u0dca \u0dc3\u0dc4 \u0dad\u0ddc\u0d9c \u0d9a\u0dda\u0dad\u0dba \u0db4\u0dd9\u0db1\u0dca\u0dc0\u0dba\u0dd2.",
+  "links": [
+   {
+    "en": "Marketplace",
+    "si": "\u0dc0\u0dd9\u0dc5\u0db3\u0db4\u0ddc\u0dc5",
+    "href": "/market"
+   }
+  ]
+ },
+ {
+  "id": "srilankaonly",
+  "k": [
+   "only sri lanka",
+   "sri lankan sellers",
+   "sri lankan brands",
+   "foreign seller",
+   "foreign brand",
+   "other countries seller",
+   "which countries",
+   "who can sell",
+   "who can register",
+   "\u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0dcf\u0d82\u0d9a\u0dd2\u0d9a \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8",
+   "\u0dc0\u0dd2\u0daf\u0dda\u0dc1 \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8",
+   "\u0d9a\u0dc0\u0dd4\u0dbb\u0dd4\u0db1\u0dca\u0da7 \u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0db1\u0dca\u0db1"
+  ],
+  "en": "Only Sri Lankan brands that make products from Ceylon cinnamon can sell on Cinnamon Trust. Buyers from Sri Lanka and from other countries can order.",
+  "si": "\u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0\u0dda \u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4 \u0dc0\u0dbd\u0dd2\u0db1\u0dca \u0db1\u0dd2\u0dc2\u0dca\u0db4\u0dcf\u0daf\u0db1 \u0dc3\u0dcf\u0daf\u0db1 \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0dcf\u0d82\u0d9a\u0dd2\u0d9a \u0dc3\u0db1\u0dca\u0db1\u0dcf\u0db8\u0dc0\u0dbd\u0da7 \u0db4\u0db8\u0dab\u0d9a\u0dca Cinnamon Trust \u0dc4\u0dd2 \u0dc0\u0dd2\u0d9a\u0dd4\u0dab\u0db1\u0dca\u0db1 \u0db4\u0dd4\u0dc5\u0dd4\u0dc0\u0db1\u0dca. \u0dc1\u0dca\u200d\u0dbb\u0dd3 \u0dbd\u0d82\u0d9a\u0dcf\u0dc0\u0dda \u0dc3\u0dc4 \u0dc0\u0dd9\u0db1\u0dad\u0dca \u0dbb\u0da7\u0dc0\u0dbd \u0d9c\u0dd0\u0db1\u0dd4\u0db8\u0dca\u0d9a\u0dbb\u0dd4\u0dc0\u0db1\u0dca\u0da7 \u0d87\u0dab\u0dc0\u0dd4\u0db8\u0dca \u0d9a\u0dc5 \u0dc4\u0dd0\u0d9a.",
+  "links": [
+   {
+    "en": "Marketplace",
+    "si": "\u0dc0\u0dd9\u0dc5\u0db3\u0db4\u0ddc\u0dc5",
+    "href": "/market"
+   }
+  ]
+ },
+ {
+  "id": "language",
+  "k": [
+   "language",
+   "sinhala",
+   "english",
+   "switch language",
+   "change language",
+   "bhasha",
+   "\u0db7\u0dcf\u0dc2\u0dcf",
+   "\u0dc3\u0dd2\u0d82\u0dc4\u0dbd"
+  ],
+  "en": "Use the language button at the bottom right of the page to switch between English and Sinhala.",
+  "si": "\u0db4\u0dd2\u0da7\u0dd4\u0dc0\u0dda \u0db4\u0dc4\u0dc5 \u0daf\u0d9a\u0dd4\u0dab\u0dd4 \u0d9a\u0dd9\u0dc5\u0dc0\u0dbb\u0dda \u0d87\u0dad\u0dd2 \u0db7\u0dcf\u0dc2\u0dcf \u0db6\u0ddc\u0dad\u0dca\u0dad\u0db8 \u0db7\u0dcf\u0dc0\u0dd2\u0dad\u0dcf \u0d9a\u0dbb English \u0dc3\u0dc4 \u0dc3\u0dd2\u0d82\u0dc4\u0dbd \u0d85\u0dad\u0dbb \u0db8\u0dcf\u0dbb\u0dd4 \u0dc0\u0db1\u0dca\u0db1.",
+  "links": []
+ },
+ {
+  "id": "thanks",
+  "k": [
+   "thank",
+   "thanks",
+   "thank you",
+   "bye",
+   "goodbye",
+   "stuti",
+   "\u0dc3\u0dca\u0dad\u0dd4\u0dad\u0dd2",
+   "\u0dc3\u0dca\u0dad\u0dd6\u0dad\u0dd2"
+  ],
+  "en": "You are welcome! Ask me anything else about Cinnamon Trust.",
+  "si": "\u0d94\u0db6\u0da7 \u0dc3\u0dca\u0dad\u0dd6\u0dad\u0dd2\u0dba\u0dd2! Cinnamon Trust \u0d9c\u0dd0\u0db1 \u0dad\u0dc0\u0dad\u0dca \u0dba\u0db8\u0d9a\u0dca \u0d85\u0dc4\u0db1\u0dca\u0db1.",
+  "links": []
+ }
+];
+
+export const UI = {
+ "title": {
+  "en": "Cinnamon Trust assistant",
+  "si": "Cinnamon Trust \u0dc3\u0dc4\u0dcf\u0dba\u0d9a"
+ },
+ "hint": {
+  "en": "Ask in English or Sinhala",
+  "si": "English \u0dc4\u0ddd \u0dc3\u0dd2\u0d82\u0dc4\u0dbd\u0dd9\u0db1\u0dca \u0d85\u0dc4\u0db1\u0dca\u0db1"
+ },
+ "placeholder": {
+  "en": "Type your question...",
+  "si": "\u0d94\u0db6\u0dda \u0db4\u0dca\u200d\u0dbb\u0dc1\u0dca\u0db1\u0dba \u0da7\u0dba\u0dd2\u0db4\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1..."
+ },
+ "micDenied": {
+  "en": "Microphone is blocked. Click the lock icon in the address bar and allow the microphone.",
+  "si": "\u0db8\u0dba\u0dd2\u0d9a\u0dca\u200d\u0dbb\u0dc6\u0ddd\u0db1\u0dba \u0d85\u0dc0\u0dc4\u0dd2\u0dbb\u0dba\u0dd2. \u0dbd\u0dd2\u0db4\u0dd2\u0db1 \u0dad\u0dd3\u0dbb\u0dd4\u0dc0\u0dda \u0d87\u0dad\u0dd2 \u0d85\u0d9c\u0dd4\u0dbd\u0dca \u0dbd\u0d9a\u0dd4\u0dab \u0d94\u0db6\u0dcf \u0db8\u0dba\u0dd2\u0d9a\u0dca\u200d\u0dbb\u0dc6\u0ddd\u0db1\u0dba\u0da7 \u0d89\u0da9 \u0daf\u0dd9\u0db1\u0dca\u0db1."
+ },
+ "micNone": {
+  "en": "I did not hear anything. Please try again.",
+  "si": "\u0d9a\u0dd2\u0dc3\u0dd2\u0dc0\u0d9a\u0dca \u0d87\u0dc3\u0dd4\u0dab\u0dda \u0db1\u0dd0\u0dc4\u0dd0. \u0db1\u0dd0\u0dc0\u0dad \u0d8b\u0dad\u0dca\u0dc3\u0dcf\u0dc4 \u0d9a\u0dbb\u0db1\u0dca\u0db1."
+ },
+ "micLang": {
+  "en": "This browser cannot recognise Sinhala speech. Please type in Sinhala, or speak in English.",
+  "si": "\u0db8\u0dd9\u0db8 \u0db6\u0dca\u200d\u0dbb\u0dc0\u0dd4\u0dc3\u0dbb\u0dba\u0da7 \u0dc3\u0dd2\u0d82\u0dc4\u0dbd \u0d9a\u0dae\u0db1\u0dba \u0dc4\u0db3\u0dd4\u0db1\u0dcf\u0d9c\u0dad \u0db1\u0ddc\u0dc4\u0dd0\u0d9a. \u0dc3\u0dd2\u0d82\u0dc4\u0dbd\u0dd9\u0db1\u0dca \u0da7\u0dba\u0dd2\u0db4\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1, \u0db1\u0dd0\u0dad\u0dc4\u0ddc\u0dad\u0dca English \u0dc0\u0dbd\u0dd2\u0db1\u0dca \u0d9a\u0dad\u0dcf \u0d9a\u0dbb\u0db1\u0dca\u0db1."
+ },
+ "micNet": {
+  "en": "Voice needs an internet connection. Please check your connection.",
+  "si": "\u0dc4\u0dac \u0dc3\u0db3\u0dc4\u0dcf \u0d85\u0db1\u0dca\u0dad\u0dbb\u0dca\u0da2\u0dcf\u0dbd \u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0\u0dad\u0dcf\u0dc0\u0dba \u0d85\u0dc0\u0dc1\u0dca\u200d\u0dba\u0dba\u0dd2. \u0d9a\u0dbb\u0dd4\u0dab\u0dcf\u0d9a\u0dbb \u0db4\u0dbb\u0dd3\u0d9a\u0dca\u0dc2\u0dcf \u0d9a\u0dbb\u0db1\u0dca\u0db1."
+ },
+ "micOther": {
+  "en": "Voice input failed. Please try again or type your question.",
+  "si": "\u0dc4\u0dac \u0d86\u0daf\u0dcf\u0db1\u0dba \u0d85\u0dc3\u0dcf\u0dbb\u0dca\u0dae\u0d9a\u0dba\u0dd2. \u0db1\u0dd0\u0dc0\u0dad \u0d8b\u0dad\u0dca\u0dc3\u0dcf\u0dc4 \u0d9a\u0dbb\u0db1\u0dca\u0db1 \u0dc4\u0ddd \u0da7\u0dba\u0dd2\u0db4\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1."
+ },
+ "ttsFail": {
+  "en": "Could not play the Sinhala voice. The answer is shown as text.",
+  "si": "\u0dc3\u0dd2\u0d82\u0dc4\u0dbd \u0dc4\u0dac \u0dc0\u0dcf\u0daf\u0db1\u0dba \u0d9a\u0dc5 \u0db1\u0ddc\u0dc4\u0dd0\u0d9a\u0dd2 \u0dc0\u0dd2\u0dba. \u0db4\u0dd2\u0dc5\u0dd2\u0dad\u0dd4\u0dbb \u0d85\u0d9a\u0dd4\u0dbb\u0dd2\u0db1\u0dca \u0db4\u0dd9\u0db1\u0dca\u0dc0\u0dcf \u0d87\u0dad."
+ },
+ "listening": {
+  "en": "Listening...",
+  "si": "\u0d85\u0dc4\u0d9c\u0dd9\u0db1 \u0dc3\u0dd2\u0da7\u0dd3..."
+ },
+ "send": {
+  "en": "Send",
+  "si": "\u0dba\u0dc0\u0db1\u0dca\u0db1"
+ },
+ "noVoice": {
+  "en": "Voice input is not supported in this browser. Please use Chrome or Edge.",
+  "si": "\u0db8\u0dd9\u0db8 \u0db6\u0dca\u200d\u0dbb\u0dc0\u0dd4\u0dc3\u0dbb\u0dba\u0dda \u0dc4\u0dac \u0d86\u0daf\u0dcf\u0db1\u0dba \u0db1\u0dd0\u0dad. \u0d9a\u0dbb\u0dd4\u0dab\u0dcf\u0d9a\u0dbb Chrome \u0dc4\u0ddd Edge \u0db7\u0dcf\u0dc0\u0dd2\u0dad\u0dcf \u0d9a\u0dbb\u0db1\u0dca\u0db1."
+ },
+ "noSiVoice": {
+  "en": "This device has no Sinhala voice, so I will reply in text only.",
+  "si": "\u0db8\u0dd9\u0db8 \u0d8b\u0db4\u0dcf\u0d82\u0d9c\u0dba\u0dda \u0dc3\u0dd2\u0d82\u0dc4\u0dbd \u0dc4\u0dac\u0d9a\u0dca \u0db1\u0dd0\u0dad\u0dd2 \u0db1\u0dd2\u0dc3\u0dcf \u0db4\u0dd2\u0dc5\u0dd2\u0dad\u0dd4\u0dbb\u0dd4 \u0d85\u0d9a\u0dd4\u0dbb\u0dd2\u0db1\u0dca \u0db4\u0db8\u0dab\u0d9a\u0dca \u0daf\u0dd9\u0db8\u0dd2."
+ },
+ "fallback": {
+  "en": "Sorry, I do not have an answer for that yet. You can call 077 272 8738 or email cinnamontrust.lk@gmail.com. Or try one of these:",
+  "si": "\u0dc3\u0db8\u0dcf\u0dc0\u0dd9\u0db1\u0dca\u0db1, \u0d92 \u0d9c\u0dd0\u0db1 \u0dad\u0dc0\u0db8 \u0db4\u0dd2\u0dc5\u0dd2\u0dad\u0dd4\u0dbb\u0d9a\u0dca \u0db1\u0dd0\u0dc4\u0dd0. 077 272 8738 \u0d85\u0db8\u0dad\u0db1\u0dca\u0db1 \u0dc4\u0ddd cinnamontrust.lk@gmail.com \u0dc0\u0dd9\u0dad \u0d8a\u0db8\u0dda\u0dbd\u0dca \u0d9a\u0dbb\u0db1\u0dca\u0db1. \u0db1\u0dd0\u0dad\u0dc4\u0ddc\u0dad\u0dca \u0db8\u0dda\u0dc0\u0dcf \u0d85\u0dc4\u0db1\u0dca\u0db1:"
+ },
+ "chips": [
+  {
+   "q": "address",
+   "en": "Address",
+   "si": "\u0dbd\u0dd2\u0db4\u0dd2\u0db1\u0dba"
+  },
+  {
+   "q": "contact",
+   "en": "Contact",
+   "si": "\u0dc3\u0db8\u0dca\u0db6\u0db1\u0dca\u0db0 \u0dc0\u0db1\u0dca\u0db1"
+  },
+  {
+   "q": "create account",
+   "en": "Create account",
+   "si": "\u0d9c\u0dd2\u0dab\u0dd4\u0db8\u0d9a\u0dca \u0dc3\u0dd1\u0daf\u0dd3\u0db8"
+  },
+  {
+   "q": "how to sell",
+   "en": "Sell my cinnamon",
+   "si": "\u0d9a\u0dd4\u0dbb\u0dd4\u0db3\u0dd4 \u0dc0\u0dd2\u0d9a\u0dd2\u0dab\u0dd3\u0db8"
+  },
+  {
+   "q": "how to buy",
+   "en": "How to buy",
+   "si": "\u0db8\u0dd2\u0dbd\u0daf\u0dd3 \u0d9c\u0db1\u0dca\u0db1\u0dda \u0d9a\u0dd9\u0dc3\u0dda\u0daf"
+  },
+  {
+   "q": "payment",
+   "en": "Payments",
+   "si": "\u0d9c\u0dd9\u0dc0\u0dd3\u0db8\u0dca"
+  }
+ ]
+};
