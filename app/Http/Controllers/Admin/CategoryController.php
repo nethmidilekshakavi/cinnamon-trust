@@ -27,6 +27,7 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'max:60', 'unique:categories,name'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
             'is_active' => ['nullable', 'boolean'],
+            'name_si' => ['nullable', 'string', 'max:150'],
             'image' => ['nullable', 'image', 'max:4096'],
         ]);
 
@@ -34,6 +35,7 @@ class CategoryController extends Controller
         $category->forceFill([
             'name' => $data['name'],
             'slug' => $this->uniqueSlug($data['name']),
+            'name_si' => ($data['name_si'] ?? '') !== '' ? trim($data['name_si']) : null,
             'sort_order' => $data['sort_order'] ?? 0,
             'is_active' => $request->boolean('is_active', true),
             'image_path' => $request->hasFile('image') ? $request->file('image')->store('categories', 'public') : null,
@@ -48,6 +50,7 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'max:60', Rule::unique('categories', 'name')->ignore($category->id)],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
             'is_active' => ['nullable', 'boolean'],
+            'name_si' => ['nullable', 'string', 'max:150'],
         ]);
 
         // the slug stays the same, so links to the category keep working
@@ -55,6 +58,10 @@ class CategoryController extends Controller
             'name' => $data['name'],
             'sort_order' => $data['sort_order'] ?? 0,
             'is_active' => $request->boolean('is_active'),
+            // the quick Visible/Hidden button does not send name_si, so keep the saved one then
+            'name_si' => $request->has('name_si')
+                ? (($data['name_si'] ?? '') !== '' ? trim($data['name_si']) : null)
+                : $category->name_si,
         ])->save();
 
         return back();

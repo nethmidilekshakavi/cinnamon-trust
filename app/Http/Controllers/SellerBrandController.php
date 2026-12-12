@@ -151,12 +151,12 @@ class SellerBrandController extends Controller
             'contact_phone' => $phone,
             'website' => ['nullable', 'url', 'max:255'],
 
-            'category' => ['nullable', Rule::in(BrandOptions::CATEGORIES)],
-            'brand_type' => ['nullable', Rule::in(BrandOptions::BRAND_TYPES)],
+            'category' => ['nullable', Rule::in(BrandOptions::values('categories'))],
+            'brand_type' => ['nullable', Rule::in(BrandOptions::values('brand_types'))],
             'tagline' => ['nullable', 'string', 'max:160'],
             'year_established' => ['nullable', 'integer', 'min:1900', 'max:'.date('Y')],
 
-            'business_type' => ['nullable', Rule::in(BrandOptions::BUSINESS_TYPES)],
+            'business_type' => ['nullable', Rule::in(BrandOptions::values('business_types'))],
             'business_reg_no' => ['nullable', 'string', 'max:60'],
             'country' => ['nullable', Rule::in(['Sri Lanka'])],
             'postal_code' => ['nullable', 'string', 'max:20'],
@@ -168,14 +168,14 @@ class SellerBrandController extends Controller
             'linkedin_url' => ['nullable', 'url', 'max:255'],
 
             'target_markets' => ['nullable', 'array'],
-            'target_markets.*' => [Rule::in(BrandOptions::TARGET_MARKETS)],
+            'target_markets.*' => [Rule::in(BrandOptions::values('target_markets'))],
             'shipping_methods' => ['nullable', 'array'],
-            'shipping_methods.*' => [Rule::in(BrandOptions::SHIPPING_METHODS)],
+            'shipping_methods.*' => [Rule::in(BrandOptions::values('shipping_methods'))],
             'accepts_bulk' => ['nullable', 'boolean'],
             'moq' => ['nullable', 'integer', 'min:1', 'max:1000000'],
 
             'certifications' => ['nullable', 'array'],
-            'certifications.*' => [Rule::in(BrandOptions::CERTIFICATIONS)],
+            'certifications.*' => [Rule::in(BrandOptions::values('certifications'))],
             'certificate_files' => ['nullable', 'array', 'max:'.self::MAX_CERTIFICATES],
             'certificate_files.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:4096'],
             'quality_description' => ['nullable', 'string', 'max:2000'],

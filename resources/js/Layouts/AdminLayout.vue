@@ -7,6 +7,7 @@ const nav = [
     { label: 'Dashboard', href: () => route('admin.dashboard'), match: 'admin.dashboard' },
     { label: 'Brands', href: () => route('admin.brands.index'), match: 'admin.brands.*' },
     { label: 'Categories', href: () => route('admin.categories.index'), match: 'admin.categories.*' },
+    { label: 'Form options', href: () => route('admin.options.index'), match: 'admin.options.*' },
     { label: 'Site settings', href: () => route('admin.settings.edit'), match: 'admin.settings.*' },
 ];
 

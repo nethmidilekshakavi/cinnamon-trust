@@ -8,7 +8,7 @@ const props = defineProps({ categories: Array });
 const page = usePage();
 const deleteError = computed(() => page.props.errors?.category);
 
-const add = useForm({ name: '', sort_order: 0, is_active: true, image: null });
+const add = useForm({ name: '', name_si: '', sort_order: 0, is_active: true, image: null });
 const addFile = ref(null);
 const addCategory = () => add.post(route('admin.categories.store'), {
     preserveScroll: true,
@@ -26,12 +26,13 @@ const uploadImage = (c, e) => {
 const removeImage = (c) => router.delete(route('admin.categories.image.remove', c.id), { preserveScroll: true });
 
 const editing = ref(null);
-const draft = reactive({ name: '', sort_order: 0, is_active: true });
+const draft = reactive({ name: '', name_si: '', sort_order: 0, is_active: true });
 const errors = ref({});
 
 const startEdit = (c) => {
     editing.value = c.id;
     draft.name = c.name;
+    draft.name_si = c.name_si ?? '';
     draft.sort_order = c.sort_order;
     draft.is_active = !!c.is_active;
     errors.value = {};
@@ -70,6 +71,10 @@ const input = 'rounded-xl border border-[#E8DFC9] px-3 py-2 text-sm focus:border
                 <input v-model="add.name" type="text" placeholder="For example: Cinnamon soap" :class="input" class="mt-1 block w-full" />
                 <p v-if="add.errors.name" class="mt-1 text-sm text-red-600">{{ add.errors.name }}</p>
             </div>
+            <div class="min-w-[12rem] flex-1">
+                <label class="text-sm font-semibold">Sinhala name (optional)</label>
+                <input v-model="add.name_si" type="text" :class="input" class="mt-1 block w-full" />
+            </div>
             <div>
                 <label class="text-sm font-semibold">Order</label>
                 <input v-model="add.sort_order" type="number" min="0" max="999" :class="input" class="mt-1 block w-24" />
@@ -98,6 +103,7 @@ const input = 'rounded-xl border border-[#E8DFC9] px-3 py-2 text-sm focus:border
                             <input v-model="draft.name" type="text" :class="input" class="block w-full" />
                             <p v-if="errors.name" class="mt-1 text-sm text-red-600">{{ errors.name }}</p>
                         </div>
+                        <input v-model="draft.name_si" type="text" placeholder="Sinhala name" :class="input" class="min-w-[10rem] flex-1" />
                         <input v-model="draft.sort_order" type="number" min="0" max="999" :class="input" class="w-24" />
                         <label class="flex items-center gap-2 text-sm font-semibold">
                             <input v-model="draft.is_active" type="checkbox" class="rounded border-[#E8DFC9] text-[#14503A] focus:ring-[#14503A]" /> Show
@@ -112,14 +118,14 @@ const input = 'rounded-xl border border-[#E8DFC9] px-3 py-2 text-sm focus:border
                             <span v-else class="grid h-full w-full place-items-center text-xs text-[#14241B]/40">No image</span>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <p class="truncate font-bold">{{ c.name }}</p>
+                            <p class="truncate font-bold">{{ c.name }}<span v-if="c.name_si" class="ml-2 text-sm font-normal text-[#14241B]/55">{{ c.name_si }}</span></p>
                             <p class="text-xs text-[#14241B]/55">{{ c.products_count }} product{{ c.products_count === 1 ? '' : 's' }} &middot; order {{ c.sort_order }} &middot; /{{ c.slug }}</p>
                         </div>
                         <label class="cursor-pointer rounded-full border border-black/20 px-3 py-1 text-xs font-semibold hover:bg-black/5">
                             {{ c.image_url ? 'Change image' : 'Add image' }}
                             <input type="file" accept="image/*" class="hidden" @change="uploadImage(c, $event)" />
                         </label>
-                        <button v-if="c.image_path" type="button" @click="removeImage(c)" class="text-xs font-semibold text-red-600 hover:underline">Remove image</button>
+                        <button v-if="c.image_url" type="button" @click="removeImage(c)" class="text-xs font-semibold text-red-600 hover:underline">Remove image</button>
                         <button type="button" @click="toggle(c)" class="rounded-full px-3 py-1 text-xs font-bold"
                             :class="c.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'">{{ c.is_active ? 'Visible' : 'Hidden' }}</button>
                         <button type="button" @click="startEdit(c)" class="rounded-full border border-[#14503A] px-4 py-1.5 text-sm font-semibold text-[#14503A] hover:bg-[#14503A]/5">Edit</button>

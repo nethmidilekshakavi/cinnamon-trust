@@ -175,6 +175,10 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureUserIsAdmin::class])->pref
     Route::delete('/categories/{category}', [\App\Http\Controllers\Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
     Route::post('/categories/{category}/image', [\App\Http\Controllers\Admin\CategoryController::class, 'image'])->name('categories.image');
     Route::delete('/categories/{category}/image', [\App\Http\Controllers\Admin\CategoryController::class, 'removeImage'])->name('categories.image.remove');
+    Route::get('/options', [\App\Http\Controllers\Admin\FormOptionController::class, 'index'])->name('options.index');
+    Route::post('/options', [\App\Http\Controllers\Admin\FormOptionController::class, 'store'])->name('options.store');
+    Route::put('/options/{option}', [\App\Http\Controllers\Admin\FormOptionController::class, 'update'])->name('options.update');
+    Route::delete('/options/{option}', [\App\Http\Controllers\Admin\FormOptionController::class, 'destroy'])->name('options.destroy');
     Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
 });
