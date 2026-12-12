@@ -231,6 +231,7 @@ Route::get('/payhere-test', function () {
       <input type="hidden" name="country" value="Sri Lanka">
       <input type="hidden" name="hash" value="{$hash}">
       <button type="submit">Pay test</button>
+
     </form>
     HTML);
 });
