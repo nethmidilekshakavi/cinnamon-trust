@@ -28,3 +28,9 @@ Thumbs.db
 
 database/backup-*.sqlite
 CLAUDE.md
+
+step*.ps1
+extract-texts.ps1
+files-for-claude.txt
+*.bak
+backup-*.sqlite

@@ -38,6 +38,10 @@ const quality = {
             <div v-else class="grid h-full w-full place-items-center bg-gradient-to-br" :class="tone">
                 <CategoryArt :kind="kind" class="h-20 w-20 text-white/90 drop-shadow transition duration-500 group-hover:scale-110" />
             </div>
+            <span v-if="p.passport"
+                class="absolute right-3 top-3 rounded-full bg-[#14503A] px-2.5 py-1 text-[11px] font-semibold text-white shadow">
+                Passport
+            </span>
             <span v-if="p.is_organic"
                 class="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 shadow">
                 Organic

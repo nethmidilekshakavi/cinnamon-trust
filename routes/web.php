@@ -35,7 +35,7 @@ Route::get('/verify/{code}', [VerifyController::class, 'show'])->name('verify.sh
 // After login, each role goes to its own home page.
 Route::get('/dashboard', function (Request $request) {
     if ($request->user()->is_admin) {
-        return redirect()->route('admin.brands.index');
+        return redirect()->route('admin.dashboard');
     }
 
     return match ($request->user()->role) {
@@ -168,6 +168,19 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureUserIsAdmin::class])->pref
     Route::post('/brands/{brand}/approve', [\App\Http\Controllers\Admin\BrandApprovalController::class, 'approve'])->name('brands.approve');
     Route::post('/brands/{brand}/decline', [\App\Http\Controllers\Admin\BrandApprovalController::class, 'decline'])->name('brands.decline');
     Route::post('/brands/{brand}/message', [\App\Http\Controllers\Admin\BrandApprovalController::class, 'message'])->name('brands.message');
+    Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/categories', [\App\Http\Controllers\Admin\CategoryController::class, 'index'])->name('categories.index');
+    Route::post('/categories', [\App\Http\Controllers\Admin\CategoryController::class, 'store'])->name('categories.store');
+    Route::put('/categories/{category}', [\App\Http\Controllers\Admin\CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/{category}', [\App\Http\Controllers\Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
+    Route::post('/categories/{category}/image', [\App\Http\Controllers\Admin\CategoryController::class, 'image'])->name('categories.image');
+    Route::delete('/categories/{category}/image', [\App\Http\Controllers\Admin\CategoryController::class, 'removeImage'])->name('categories.image.remove');
+    Route::get('/options', [\App\Http\Controllers\Admin\FormOptionController::class, 'index'])->name('options.index');
+    Route::post('/options', [\App\Http\Controllers\Admin\FormOptionController::class, 'store'])->name('options.store');
+    Route::put('/options/{option}', [\App\Http\Controllers\Admin\FormOptionController::class, 'update'])->name('options.update');
+    Route::delete('/options/{option}', [\App\Http\Controllers\Admin\FormOptionController::class, 'destroy'])->name('options.destroy');
+    Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
 });
 
 // Approved seller: printable welcome card
@@ -185,6 +198,9 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/about', fn () => \Inertia\Inertia::render('About'))->name('about');
+
+// Public brand list for the chat assistant (approved brands only, no private data)
+Route::get('/chatbot/brands', [\App\Http\Controllers\ChatbotController::class, 'brands'])->middleware('throttle:60,1')->name('chatbot.brands');
 
 Route::get('/payhere-test', function () {
     $id     = trim((string) config('services.payhere.merchant_id'));

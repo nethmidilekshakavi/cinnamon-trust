@@ -13,6 +13,7 @@ const props = defineProps({
     more: { type: Array, default: () => [] },
     rating: { type: Object, default: () => ({ average: 0, count: 0 }) },
     reviews: { type: Array, default: () => [] },
+    passport: { type: Object, default: null },
 });
 
 const user = computed(() => usePage().props.auth?.user ?? null);
@@ -31,6 +32,8 @@ const facts = computed(() => [
     ['Organic', p.is_organic ? 'Yes (stated by the seller)' : 'No'],
     ['Growing method', p.growing_method ? cap(p.growing_method) : 'Not stated'],
 ]);
+
+const flagLabel = (f) => String(f).replace(/_/g, ' ');
 
 const badge = {
     high: 'bg-green-100 text-green-800',
@@ -87,6 +90,7 @@ const badge = {
                         <span v-if="product.is_organic" class="rounded-full bg-[#E4EFD6] px-3 py-1 text-xs font-medium text-[#14503A]">
                             Organic
                         </span>
+                        <span v-if="passport" class="rounded-full bg-[#14503A] px-3 py-1 text-xs font-medium text-white">Passport verified</span>
                         <span v-if="isExpired" class="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-800">
                             Expired
                         </span>
@@ -132,6 +136,35 @@ const badge = {
                         </dd>
                     </div>
                 </dl>
+            </section>
+
+            <section v-if="passport" class="mt-10 rounded-2xl border-2 border-[#14503A] bg-white p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-[#B5832F]">Batch Quality Passport</p>
+                        <h2 class="mt-1 text-xl font-bold">Batch {{ passport.code }} is on record</h2>
+                    </div>
+                    <Link :href="route('verify.show', passport.code)"
+                        class="rounded-full bg-[#14503A] px-5 py-2 text-sm font-bold text-white hover:bg-[#0B3B2C]">Open full passport</Link>
+                </div>
+
+                <div class="mt-4 rounded-lg px-4 py-3 text-sm font-medium"
+                    :class="passport.flags.length ? 'bg-red-50 text-red-800' : 'bg-green-50 text-green-800'">
+                    {{ passport.flags.length ? 'This batch has data checks that need a second look:' : 'No data problems were flagged when this batch was recorded.' }}
+                    <div v-if="passport.flags.length" class="mt-2 flex flex-wrap gap-1">
+                        <span v-for="f in passport.flags" :key="f" class="rounded bg-white px-2 py-0.5 text-xs text-red-700">{{ flagLabel(f) }}</span>
+                    </div>
+                </div>
+
+                <dl class="mt-4 divide-y divide-[#F0E8D5] text-sm">
+                    <div class="flex justify-between gap-4 py-2"><dt class="text-[#14241B]/70">Plot</dt><dd class="font-medium">{{ passport.plot }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2"><dt class="text-[#14241B]/70">Weight</dt><dd class="font-medium">{{ Number(passport.weight_kg) }} kg</dd></div>
+                    <div class="flex justify-between gap-4 py-2"><dt class="text-[#14241B]/70">Harvest date</dt><dd class="font-medium">{{ passport.harvest_date }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2"><dt class="text-[#14241B]/70">Drying time</dt><dd class="font-medium">{{ passport.drying_days }} days</dd></div>
+                    <div class="flex justify-between gap-4 py-2"><dt class="text-[#14241B]/70">Grade</dt><dd class="font-medium">{{ passport.grade ?? '-' }}</dd></div>
+                    <div class="flex justify-between gap-4 py-2"><dt class="text-[#14241B]/70">Recorded by</dt><dd class="font-medium">{{ passport.source === 'sms' ? 'SMS from the grower' : 'Grower app form' }}</dd></div>
+                </dl>
+                <p class="mt-3 text-xs text-[#14241B]/55">The passport is a record of what the grower reported. The checks look for impossible or unusual values; they do not prove quality.</p>
             </section>
 
             <section v-if="reviews.length" class="mt-10 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">

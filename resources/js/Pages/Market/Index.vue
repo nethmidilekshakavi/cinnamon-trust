@@ -118,7 +118,7 @@ const field = 'mt-1 block w-full rounded-lg border border-[#E8DFC9] bg-white px-
                     class="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-gradient-to-br text-left shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl"
                     :class="[toneFor(c.slug), form.category === c.slug ? 'ring-4 ring-[#E3B04B]' : '']">
                     <CategoryArt :kind="c.slug" class="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 text-white/90" />
-                    <img :src="'/images/categories/' + c.slug + '.jpg'" :alt="c.name" loading="lazy"
+                    <img :src="c.image_url || ('/images/categories/' + c.slug + '.jpg')" :alt="c.name" loading="lazy"
                         class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
                         @error="$event.target.remove()" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
@@ -208,7 +208,7 @@ const field = 'mt-1 block w-full rounded-lg border border-[#E8DFC9] bg-white px-
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-xl font-extrabold">{{ activeCategory ? activeCategory.name : 'All products' }}</h2>
-                        <p class="text-sm text-[#14241B]/70">{{ products.total }} product<span v-if="products.total !== 1">s</span></p>
+                        <p class="text-sm text-[#14241B]/70">{{ products.total }} {{ products.total === 1 ? 'product' : 'products' }}</p>
                     </div>
                     <div class="flex items-center gap-2 text-sm">
                         <label for="sort">Sort by</label>

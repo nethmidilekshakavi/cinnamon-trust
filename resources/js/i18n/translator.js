@@ -1,6 +1,13 @@
-// Simple English / Sinhala switcher. It replaces known texts on the page using the dictionary in si.js.
-// The chosen language is remembered in localStorage (ct-lang). Texts that are not in the dictionary stay English.
-import dict from './si';
+// Simple English / Sinhala switcher. It replaces known texts on the page using the dictionaries in si.js and si-extra.js.
+// The chosen language is remembered in localStorage (ct-lang). Texts that are not in a dictionary stay English.
+// Admin-managed texts (category and option names) arrive from the server as the shared prop "i18nExtra".
+import { router } from '@inertiajs/vue3';
+import base from './si';
+import extra from './si-extra';
+import { makeTranslator } from './translate-core';
+
+const core = makeTranslator({ ...extra, ...base });
+const translate = core.translate;
 
 const STORE_KEY = 'ct-lang';
 const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE']);
@@ -12,33 +19,6 @@ try {
     lang = localStorage.getItem(STORE_KEY) === 'si' ? 'si' : 'en';
 } catch (e) {
     lang = 'en';
-}
-
-const squash = (s) => s.replace(/\s+/g, ' ').trim();
-
-function translate(text) {
-    let key = squash(text);
-    if (!key) return null;
-
-    let prefix = '';
-    const m = key.match(/^([\u2713\u2714]\s*)/);
-    if (m) {
-        prefix = m[1];
-        key = key.slice(prefix.length);
-    }
-
-    let year = null;
-    const y = key.match(/\b(20\d\d)\b/);
-    if (y) {
-        year = y[1];
-        key = key.replace(year, '{Y}');
-    }
-
-    let out = dict[key];
-    if (!out) return null;
-    if (year) out = out.replace('{Y}', year);
-
-    return prefix + out;
 }
 
 function doText(node) {
@@ -129,8 +109,28 @@ function setLang(next, btn) {
     walk(document.body);
 }
 
+// texts that the admin manages (category names, form options) come with every page
+function readPageExtra(page) {
+    core.setRuntime(page && page.props ? page.props.i18nExtra : null);
+}
+
 function start() {
     document.documentElement.lang = lang;
+
+    try {
+        const holder = document.getElementById('app');
+        if (holder && holder.dataset.page) readPageExtra(JSON.parse(holder.dataset.page));
+    } catch (e) {
+        // ignore: the built-in dictionaries still work
+    }
+    try {
+        router.on('navigate', (event) => {
+            readPageExtra(event.detail.page);
+            schedule();
+        });
+    } catch (e) {
+        // ignore
+    }
 
     const btn = document.createElement('button');
     btn.type = 'button';

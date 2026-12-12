@@ -19,6 +19,9 @@ class Product extends Model
 
     protected $appends = ['image_url'];
 
+    // the batch passport (if the seller entered a batch code that exists)
+    protected $with = ['passport:code,status,grade,flags'];
+
     protected $fillable = [
         'brand_id', 'category_id', 'name', 'slug', 'description',
         'quality_level', 'grade', 'ingredients', 'net_quantity', 'unit',
@@ -42,6 +45,18 @@ class Product extends Model
         return Attribute::get(
             fn () => $this->image_path ? '/storage/'.$this->image_path : null
         );
+    }
+
+    protected function batchCode(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value) => ($value === null || trim((string) $value) === '') ? null : strtoupper(trim((string) $value))
+        );
+    }
+
+    public function passport(): BelongsTo
+    {
+        return $this->belongsTo(Batch::class, 'batch_code', 'code');
     }
 
     public function brand(): BelongsTo

@@ -1,4 +1,5 @@
 import './i18n/translator';
+import './chatbot/mount';
 import '../css/app.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';

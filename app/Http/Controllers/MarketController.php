@@ -64,7 +64,7 @@ class MarketController extends Controller
             'products' => $query->paginate(12)->withQueryString(),
             'filters' => $filters,
             'options' => [
-                'categories' => Category::orderBy('id')->get(['id', 'name', 'slug']),
+                'categories' => Category::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(['id', 'name', 'slug', 'image_path']),
                 'qualityLevels' => Product::QUALITY_LEVELS,
                 'grades' => Product::GRADES,
                 'districts' => Brand::DISTRICTS,
@@ -91,6 +91,7 @@ class MarketController extends Controller
 
         return Inertia::render('Market/Show', [
             'product' => $product,
+            'passport' => $this->passport($product),
             'isExpired' => $product->isExpired(),
             'isOwner' => $isOwner,
             'rating' => [
@@ -117,6 +118,31 @@ class MarketController extends Controller
             'brand' => $brand->only(['id', 'name', 'slug', 'description', 'district', 'country', 'website']),
             'products' => $products,
         ]);
+    }
+
+    private function passport(Product $product): ?array
+    {
+        if (! $product->batch_code) {
+            return null;
+        }
+
+        $batch = \App\Models\Batch::where('code', $product->batch_code)->first();
+
+        if (! $batch) {
+            return null;
+        }
+
+        // same public fields as the verify page: no grower name, phone or notes
+        return [
+            'code' => $batch->code,
+            'plot' => $batch->plot,
+            'weight_kg' => $batch->weight_kg,
+            'harvest_date' => $batch->harvest_date?->toDateString(),
+            'drying_days' => $batch->drying_days,
+            'grade' => $batch->grade,
+            'source' => $batch->source,
+            'flags' => $batch->flags ?? [],
+        ];
     }
 
     private function text(Request $request, string $key): string

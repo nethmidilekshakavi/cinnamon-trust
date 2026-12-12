@@ -35,6 +35,10 @@ class HandleInertiaRequests extends Middleware
                 'isSeller' => (bool) ($request->user() && ($request->user()->account_type === 'seller' || $request->user()->brand()->exists())),
             'loginAs' => $request->session()->get('login_as'),
             'isAdmin' => (bool) $request->user()?->is_admin,
+            'site' => fn () => \App\Models\Setting::site(),
+            'i18nExtra' => fn () => \App\Support\BrandOptions::translations(),
+            'categoryTiles' => fn () => \App\Models\Category::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(['id', 'name', 'slug', 'image_path'])->map(fn ($c) => ['name' => $c->name, 'slug' => $c->slug, 'image_url' => $c->image_url])->values(),
+            'siteCategories' => fn () => \App\Models\Category::where('is_active', true)->orderBy('sort_order')->orderBy('id')->pluck('name'),
             'lkrRate' => (float) config('services.payhere.lkr_rate', 300),
             'auth' => [
                     'user' => $request->user(),

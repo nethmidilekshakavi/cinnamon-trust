@@ -31,7 +31,7 @@ const values = [
                     Pure Ceylon cinnamon,<br />straight from Sri Lankan brands
                 </h1>
                 <p class="mx-auto mt-5 max-w-2xl text-lg text-white/85">
-                    Cinnamon Trust is an online marketplace where Sri Lankan cinnamon brands list their products and buyers around the world can discover, compare and order them with confidence.
+                    {{ $page.props.site?.about_intro || 'Cinnamon Trust is an online marketplace where Sri Lankan cinnamon brands list their products and buyers around the world can discover, compare and order them with confidence.' }}
                 </p>
                 <div class="mt-8 flex flex-wrap justify-center gap-3">
                     <Link :href="route('market.index')" class="rounded-full bg-[#E3B04B] px-8 py-3 font-bold text-[#14241B] hover:bg-[#f0c260]">Browse the marketplace</Link>
