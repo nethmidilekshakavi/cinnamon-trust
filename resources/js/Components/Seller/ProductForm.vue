@@ -25,6 +25,7 @@ const form = useForm({
     production_date: p.production_date ?? '',
     expiry_date: p.expiry_date ?? '',
     batch_code: p.batch_code ?? '',
+    quality_notes: p.quality_notes ?? '',
     is_organic: p.is_organic ?? false,
     growing_method: p.growing_method ?? '',
     price: p.price ?? '',
@@ -85,7 +86,7 @@ const submit = () => {
         <section class="space-y-5 rounded-lg bg-white p-6 shadow">
             <div>
                 <h2 class="text-lg font-semibold">Quality facts</h2>
-                <p class="text-sm text-gray-600">Buyers see these facts on your product page.</p>
+                <p class="text-sm text-gray-600">Buyers see these details on your product page. You write them yourself; this website does not check them.</p>
             </div>
 
             <div class="grid gap-5 sm:grid-cols-2">
@@ -164,6 +165,14 @@ const submit = () => {
                     </select>
                     <InputError class="mt-2" :message="form.errors.growing_method" />
                 </div>
+            </div>
+
+            <div>
+                <InputLabel for="quality_notes" value="Quality notes (optional)" />
+                <textarea id="quality_notes" v-model="form.quality_notes" rows="3" maxlength="1000"
+                    placeholder="e.g. Hand-peeled quills, sun-dried for 4 days, sweet aroma, light golden colour"
+                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm" />
+                <InputError class="mt-2" :message="form.errors.quality_notes" />
             </div>
 
             <label class="flex items-center gap-2 text-sm">

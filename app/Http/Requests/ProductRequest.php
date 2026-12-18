@@ -40,6 +40,7 @@ class ProductRequest extends FormRequest
             'production_date' => ['nullable', 'date'],
             'expiry_date' => $expiryRules,
             'batch_code' => ['nullable', 'string', 'max:50'],
+            'quality_notes' => ['nullable', 'string', 'max:1000'],
             'is_organic' => ['boolean'],
             'growing_method' => ['nullable', Rule::in(Product::GROWING_METHODS)],
             'price' => ['required', 'numeric', 'min:0.01', 'max:100000'],
