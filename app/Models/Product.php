@@ -25,7 +25,7 @@ class Product extends Model
     protected $fillable = [
         'brand_id', 'category_id', 'name', 'slug', 'description',
         'quality_level', 'grade', 'ingredients', 'net_quantity', 'unit',
-        'production_date', 'expiry_date', 'batch_code', 'is_organic',
+        'production_date', 'expiry_date', 'batch_code', 'quality_notes', 'is_organic',
         'growing_method', 'price', 'stock', 'image_path', 'is_published',
     ];
 

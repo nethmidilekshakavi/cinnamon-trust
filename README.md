@@ -1,82 +1,84 @@
-# SMS-First Batch Quality Passport for Ceylon Cinnamon Smallholders
+# Cinnamon Trust
+
+A curated online marketplace for Sri Lankan cinnamon brands. Sellers apply with their brand, an administrator approves them, approved sellers list products, and buyers browse, order, pay (sandbox) and rate sellers after delivery. The whole site can be read in English or Sinhala.
 
 Final year project, Canterbury Christ Church University (Saegis Campus), 2026.
-T.K.N.D. Kavindi (100197717). Supervisor: Ms. Ashani Gallage.
+Author: T.K.N.D. Kavindi (100197717). Supervisor: Ms. Ashani Gallage.
 
-A prototype that lets a cinnamon grower record a harvest batch with a plain text message (no smartphone or data plan), checks it with simple quality rules, hands it over to a collector, and gives a buyer a public passport page with a QR code.
+> All data is invented. Payment uses the PayHere sandbox, so no real money moves. E-mails are written to the log file. Product details such as grade and quality notes are written by sellers and are **not checked by the website**.
 
-**All data is synthetic. SMS is simulated: there is no live SMS gateway.**
+## Screenshots
 
-## Research questions
+| | |
+|---|---|
+| ![Home](docs/screenshots/01-home.png) **Home** | ![Marketplace](docs/screenshots/02-marketplace.png) **Marketplace with filters** |
+| ![Product](docs/screenshots/03-product.png) **Product page** | ![Sinhala](docs/screenshots/04-sinhala.png) **Sinhala interface** |
+| ![Seller form](docs/screenshots/05-brand-form.png) **Seller brand form** | ![Add product](docs/screenshots/06-add-product.png) **Add product (quality notes)** |
+| ![Admin](docs/screenshots/07-admin-approval.png) **Admin approval** | ![Categories](docs/screenshots/08-admin-categories.png) **Admin categories** |
+| ![Checkout](docs/screenshots/09-checkout.png) **Checkout** | ![Orders](docs/screenshots/10-orders-rating.png) **Orders and rating** |
+| ![Validation](docs/screenshots/11-validation.png) **Validation messages** | ![Tests](docs/screenshots/12-tests.png) **Automated tests** |
 
-- **RQ1** Is SMS-first entry as reliable as an app form? Tested with a scripted scenario test (4 tasks x 16 typical mistakes x 2 channels = 116 runs). A usability study mode (timed tasks, SUS) is also built in.
-- **RQ2** How precisely and completely can simple rules flag suspicious batches? Tested on synthetic batches with injected anomalies and noise.
+## Roles and features
 
-## Stack
+| Role | What they can do |
+|---|---|
+| Visitor | Browse the marketplace, search, filter, sort, view products and brand pages, switch language |
+| Buyer | Register, order, pay with PayHere (sandbox), cancel a placed order, confirm receipt, rate the seller once per delivered order |
+| Seller | Apply with a six-step brand profile, add and edit products (including quality notes written in their own words), see orders and statistics, ship orders, message the administrator |
+| Administrator | Approve or decline brands (a decline needs a reason), message sellers, manage categories (with Sinhala names and images), form options and site settings |
 
-Laravel 13, Vue 3 + Inertia, Tailwind CSS, SQLite, Pest. Screens and SMS replies are in English, Sinhala and Tamil.
+## Validation and rules
 
-## Setup
+- Required fields, maximum lengths and allowed values are checked on the server, and errors are shown beside the fields.
+- Product: expiry date not before production date; quality level, grade and unit from allowed lists; price and stock limits; photo up to 2 MB; quality notes up to 1,000 characters.
+- Orders: quantity cannot exceed stock; a seller cannot order their own product; stock is locked inside a database transaction; only placed orders can be shipped or cancelled.
+- Ratings: delivered orders only, one per order, from 1 to 5, by the buyer.
+- Payment: the PayHere callback must have a valid signature.
+- Access: role middleware and ownership checks (for example, a buyer sees only their own orders).
 
-```bash
+## Tech stack
+
+Laravel 13, Vue 3 with Inertia, Tailwind CSS, SQLite, Pest and PHPUnit, PayHere sandbox.
+
+## Setup (Windows PowerShell)
+
+```powershell
 composer install
 npm install
-cp .env.example .env
+copy .env.example .env
 php artisan key:generate
-touch database/database.sqlite        # Windows PowerShell: New-Item database/database.sqlite
+New-Item database\database.sqlite -ItemType File
 php artisan migrate:fresh --seed
+php artisan storage:link
 npm run build
 php artisan serve
 ```
 
-Open http://localhost:8000.
+Open http://127.0.0.1:8000. For development with live reload use `npm run dev` in a second terminal.
 
-### Demo accounts (password: `password`)
+If uploaded images or logos do not show (for example after renaming the project folder), recreate the link: `cmd /c rmdir public\storage` then `php artisan storage:link`.
 
-| Role | Email | Phone |
-| --- | --- | --- |
-| Grower | grower@example.com | 0770000001 |
-| Collector | collector@example.com | 0770000002 |
-| Buyer | buyer@example.com | 0770000003 |
+### Demo accounts
 
-## SMS formats (use the SMS simulator at `/sms` when logged in as a grower or collector)
+All demo accounts use the password `password` (for example `ceylongold@demo.test`, `kandyhills@demo.test`, `matara@demo.test`, `southernleaf@demo.test` for sellers). To use the administrator area, an account with `is_admin = 1` is needed; the project author's demo administrator is `admin@cinnamontrust.lk`.
 
-| Action | Who | Message |
-| --- | --- | --- |
-| Record a batch | Grower | `BATCH P1 40KG 12OCT DRY3 ALBA` |
-| Request handover | Grower | `HAND CIN-0001 0770000002` (collector's phone) |
-| Confirm receipt | Collector | `OK CIN-0001` |
+### Payment
 
-A batch message is: command, plot, weight (`KG`), harvest date (`12OCT`), drying days (`DRY3`) and an optional grade (`ALBA`, `C5`, `C4`, `H1`). Order after the plot does not matter, and the year is not typed. Sinhala and Tamil commands work too (`තොගය`, `භාර`, `තහවුරු`, `தொகுதி`, `ஒப்படை`, `உறுதி`).
-
-## Quality rules (six)
-
-`WEIGHT_HIGH`, `DRYING_SHORT`, `DRYING_LONG`, `LATE_LOG`, `DUPLICATE`, `WEIGHT_JUMP`. A flag means "check this batch", not "reject it".
-
-## Public passport
-
-Every batch has a code such as `CIN-0001` and a public page at `/verify/CIN-0001`. It shows batch facts only, never the grower's name or notes.
-
-## Experiments
-
-```bash
-# RQ2: precision and recall on 300 synthetic batches (add --save to store them in the database)
-php artisan cinnamon:simulate --growers=30 --batches=10 --anomaly-rate=0.15 --noise-rate=0.05 --seed=42
-
-# RQ1: scripted scenario test, writes storage/app/rq1/scenario-results.csv
-php artisan cinnamon:scenario-test
-```
-
-Usability study mode (timed tasks, SUS, CSV export) is at `/study` for growers.
+Set `PAYHERE_MERCHANT_ID` and `PAYHERE_SECRET` in `.env` for the sandbox. Without them a simulated payment path keeps the demo working. `PAYHERE_LKR_RATE` sets the dollar to rupee rate (default 300).
 
 ## Tests
 
-```bash
+```powershell
 php artisan test
 ```
 
-## Limits
+The repository holds 245 automated tests; 178 cover the marketplace, accounts, orders, payment and administrator features. Some older tests belong to an earlier prototype idea that is no longer part of the project.
 
-Synthetic data only, thresholds are assumed rather than learned from real growers, SMS is simulated, and recall in RQ2 is partly circular because anomalies are generated to cross the same thresholds the rules use.
+## Project structure
 
-Next steps: a live SMS gateway, thresholds from real data, and a pilot with growers.
+- `app/Http/Controllers` thin controllers; `app/Http/Requests` form validation
+- `app/Models` User, Brand, Category, Product, Order, Review, FormOption, Setting
+- `resources/js/Pages` Vue pages by area (Market, Seller, Checkout, Orders, Admin, Auth, Profile)
+- `resources/js/i18n` English and Sinhala dictionaries and translator
+- `tests` Pest feature and unit tests
+ 
