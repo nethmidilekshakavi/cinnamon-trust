@@ -24,7 +24,7 @@ const form = useForm({
 
 const total = computed(() => {
     const q = Number(form.quantity) || 0;
-    return (Number(props.product.price) * q).toFixed(2);
+    return (Number(props.product.effective_price ?? props.product.price) * q).toFixed(2);
 });
 
 const submit = () => form.post(route('checkout.store', props.product.slug));
@@ -114,7 +114,7 @@ const field = 'mt-1 block w-full rounded-lg border border-[#E8DFC9] bg-white px-
                         </div>
                     </div>
                     <dl class="mt-4 space-y-2 text-sm">
-                        <div class="flex justify-between"><dt>Price</dt><dd>{{ money(product.price) }}</dd></div>
+                        <div class="flex justify-between"><dt>Price</dt><dd><span v-if="product.on_offer" class="mr-1 text-[#14241B]/50 line-through">{{ money(product.price) }}</span>{{ money(product.effective_price ?? product.price) }}</dd></div><div v-if="product.on_offer" class="flex justify-between text-red-600"><dt>Offer</dt><dd>{{ product.discount_percent }}% off</dd></div>
                         <div class="flex justify-between"><dt>Quantity</dt><dd>{{ form.quantity }}</dd></div>
                         <div class="flex justify-between border-t border-[#F0E8D5] pt-2 text-base font-bold">
                             <dt>Total</dt><dd>{{ money(total) }}</dd>
