@@ -44,6 +44,8 @@ class ProductRequest extends FormRequest
             'is_organic' => ['boolean'],
             'growing_method' => ['nullable', Rule::in(Product::GROWING_METHODS)],
             'price' => ['required', 'numeric', 'min:0.01', 'max:100000'],
+            'discount_percent' => ['nullable', 'integer', 'min:1', 'max:90', 'required_with:offer_ends_at'],
+            'offer_ends_at' => ['nullable', 'date', 'after_or_equal:today'],
             'stock' => ['required', 'integer', 'min:0', 'max:100000'],
             'image' => ['nullable', 'image', 'max:2048'],
             'is_published' => ['boolean'],

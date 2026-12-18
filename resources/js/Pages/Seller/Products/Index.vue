@@ -67,7 +67,7 @@ const remove = (product) => {
                                     <span class="rounded-full px-2 py-0.5 text-xs font-medium capitalize"
                                         :class="badge[p.quality_level]">{{ p.quality_level }}</span>
                                 </td>
-                                <td class="px-4 py-3">{{ money(p.price) }}</td>
+                                <td class="px-4 py-3">{{ money(p.effective_price ?? p.price) }}<span v-if="p.on_offer" class="ml-1 text-xs text-red-600">({{ p.discount_percent }}% off)</span></td>
                                 <td class="px-4 py-3">{{ p.stock }}</td>
                                 <td class="px-4 py-3">{{ p.is_published ? 'Published' : 'Hidden' }}</td>
                                 <td class="space-x-3 px-4 py-3 text-right">
