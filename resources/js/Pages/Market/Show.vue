@@ -96,7 +96,7 @@ const badge = {
                         </span>
                     </div>
 
-                    <p class="mt-5 text-3xl font-bold text-[#14503A]">{{ money(product.price) }}
+                    <p class="mt-5 text-3xl font-bold text-[#14503A]"><span v-if="product.on_offer" class="mr-2 text-xl font-medium text-[#14241B]/45 line-through">{{ money(product.price) }}</span>{{ money(product.effective_price) }}<span v-if="product.on_offer" class="ml-3 rounded-full bg-red-600 px-2.5 py-0.5 align-middle text-xs font-semibold text-white">{{ product.discount_percent }}% OFF</span><span v-if="product.on_offer && product.offer_ends_at" class="ml-3 text-xs font-normal text-[#14241B]/60">Offer ends {{ product.offer_ends_at }}</span>
                     </p>
                     <p class="mt-1 text-sm" :class="product.stock > 0 ? 'text-[#14503A]' : 'text-red-700'">
                         {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}

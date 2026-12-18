@@ -59,7 +59,7 @@ const quality = {
             </div>
 
             <div class="mt-auto flex items-end justify-between pt-4">
-                <p class="text-xl font-extrabold text-[#0B3B2C]">{{ money(Number(p.price).toFixed(2)) }}</p>
+                <p class="text-xl font-extrabold text-[#0B3B2C]">{{ money(Number(p.effective_price ?? p.price).toFixed(2)) }} <span v-if="p.on_offer" class="ml-1 text-xs font-medium text-[#14241B]/45 line-through">{{ '$' + Number(p.price).toFixed(2) }}</span> <span v-if="p.on_offer" class="ml-1 rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">-{{ p.discount_percent }}%</span></p>
                 <p class="text-xs text-[#14241B]/50">{{ p.net_quantity }} {{ p.unit }}</p>
             </div>
         </div>
