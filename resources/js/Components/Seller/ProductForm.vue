@@ -29,6 +29,8 @@ const form = useForm({
     is_organic: p.is_organic ?? false,
     growing_method: p.growing_method ?? '',
     price: p.price ?? '',
+    discount_percent: p.discount_percent ?? '',
+    offer_ends_at: p.offer_ends_at ?? '',
     stock: p.stock ?? 0,
     image: null,
     is_published: p.is_published ?? true,
@@ -198,6 +200,27 @@ const submit = () => {
                     <TextInput id="stock" v-model="form.stock" type="number" min="0"
                         class="mt-1 block w-full" required />
                     <InputError class="mt-2" :message="form.errors.stock" />
+                </div>
+            </div>
+            <div class="rounded-lg border border-dashed border-[#E8DFC9] p-4">
+                <p class="text-sm font-semibold">Offer / discount (optional)</p>
+                <p class="mt-1 text-xs text-gray-500">Buyers see the old price crossed out and the new price. Leave empty for no offer.</p>
+                <div class="mt-3 grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <InputLabel for="discount_percent" value="Discount (%) from 1 to 90" />
+                        <TextInput id="discount_percent" v-model="form.discount_percent" type="number" min="1" max="90"
+                            class="mt-1 block w-full" />
+                        <InputError class="mt-2" :message="form.errors.discount_percent" />
+                        <p v-if="form.discount_percent && form.price" class="mt-1 text-xs text-[#14503A]">
+                            New price: ${{ (Number(form.price) * (100 - Number(form.discount_percent)) / 100).toFixed(2) }}
+                        </p>
+                    </div>
+                    <div>
+                        <InputLabel for="offer_ends_at" value="Offer ends on (optional)" />
+                        <TextInput id="offer_ends_at" v-model="form.offer_ends_at" type="date"
+                            class="mt-1 block w-full" />
+                        <InputError class="mt-2" :message="form.errors.offer_ends_at" />
+                    </div>
                 </div>
             </div>
 

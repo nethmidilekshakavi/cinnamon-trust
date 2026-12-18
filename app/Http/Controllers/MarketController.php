@@ -51,12 +51,12 @@ class MarketController extends Controller
             ->when(in_array($filters['district'], Brand::DISTRICTS, true),
                 fn ($query) => $query->whereHas('brand', fn ($b) => $b->where('district', $filters['district'])))
             ->when($filters['organic'], fn ($query) => $query->where('is_organic', true))
-            ->when($filters['min_price'] !== '', fn ($query) => $query->where('price', '>=', $filters['min_price']))
-            ->when($filters['max_price'] !== '', fn ($query) => $query->where('price', '<=', $filters['max_price']));
+            ->when($filters['min_price'] !== '', fn ($query) => $query->whereRaw(\App\Models\Product::effectivePriceSql().' >= CAST(? AS REAL)', [(float) $filters['min_price']]))
+            ->when($filters['max_price'] !== '', fn ($query) => $query->whereRaw(\App\Models\Product::effectivePriceSql().' <= CAST(? AS REAL)', [(float) $filters['max_price']]));
 
         match ($filters['sort']) {
-            'price_asc' => $query->orderBy('price')->orderByDesc('id'),
-            'price_desc' => $query->orderByDesc('price')->orderByDesc('id'),
+            'price_asc' => $query->orderByRaw(\App\Models\Product::effectivePriceSql().' asc')->orderByDesc('id'),
+            'price_desc' => $query->orderByRaw(\App\Models\Product::effectivePriceSql().' desc')->orderByDesc('id'),
             default => $query->orderByDesc('id'),
         };
 
